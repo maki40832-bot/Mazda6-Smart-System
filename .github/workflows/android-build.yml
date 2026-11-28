@@ -21,6 +21,14 @@ jobs:
           java-version: '17'
       - uses: gradle/actions/setup-gradle@v4
 
+      # Keep the same signing key between builds (stored privately in the Actions cache, not in the repo),
+      # so every new APK installs as an update over the previous one on the head unit.
+      - name: Restore signing key
+        uses: actions/cache@v4
+        with:
+          path: ~/.android/debug.keystore
+          key: mazda6-signing-key-v1
+
       - name: Core unit tests (OBD parser, safety policy, analyzers)
         run: ./gradlew --no-daemon :core:test
 

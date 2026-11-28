@@ -12,8 +12,8 @@ android {
         // Target head unit: Android 8.1 (API 27) · SL8141E · 4 GB RAM · 16 GB storage · MCU TS7.4.6
         minSdk = 27
         targetSdk = 35
-        versionCode = 3
-        versionName = "3.0.0"
+        versionCode = 4
+        versionName = "3.0.1"
         vectorDrawables.useSupportLibrary = true
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
