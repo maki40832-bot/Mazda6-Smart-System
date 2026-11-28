@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.Mazda6" parent="Theme.MaterialComponents.NoActionBar">
+        <item name="colorPrimary">@color/mz_red</item>
+        <item name="colorPrimaryVariant">@color/mz_red_dark</item>
+        <item name="colorOnPrimary">@color/mz_text</item>
+        <item name="colorSecondary">@color/mz_red_bright</item>
+        <item name="colorOnSecondary">@color/mz_text</item>
+        <item name="colorSurface">@color/mz_panel</item>
+        <item name="colorOnSurface">@color/mz_text</item>
+        <item name="android:colorBackground">@color/mz_black</item>
+        <item name="android:windowBackground">@color/mz_black</item>
+        <item name="android:statusBarColor">@color/mz_black</item>
+        <item name="android:navigationBarColor">@color/mz_black</item>
+        <item name="android:textColorPrimary">@color/mz_text</item>
+        <item name="android:textColorSecondary">@color/mz_text_dim</item>
+        <item name="android:textColorHint">@color/mz_text_dim</item>
+    </style>
+
+    <style name="MzTile">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">match_parent</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:layout_margin">5dp</item>
+        <item name="android:background">@drawable/bg_tile</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+        <item name="android:gravity">center</item>
+        <item name="android:orientation">vertical</item>
+        <item name="android:padding">8dp</item>
+    </style>
+
+    <style name="MzTileIcon">
+        <item name="android:layout_width">44dp</item>
+        <item name="android:layout_height">44dp</item>
+        <item name="android:tint">@color/mz_red_bright</item>
+    </style>
+
+    <style name="MzTileText">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">6dp</item>
+        <item name="android:textColor">@color/mz_text</item>
+        <item name="android:textSize">18sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="MzPanel">
+        <item name="android:background">@drawable/bg_panel</item>
+        <item name="android:padding">16dp</item>
+    </style>
+
+    <style name="MzLabel">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textColor">@color/mz_text_dim</item>
+        <item name="android:textSize">16sp</item>
+    </style>
+
+    <style name="MzValue">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textColor">@color/mz_text</item>
+        <item name="android:textSize">22sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="MzSection">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textColor">@color/mz_red_bright</item>
+        <item name="android:textSize">18sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:layout_marginBottom">8dp</item>
+    </style>
+
+    <style name="MzButton" parent="Widget.MaterialComponents.Button">
+        <item name="android:minHeight">56dp</item>
+        <item name="android:textSize">18sp</item>
+        <item name="backgroundTint">@color/mz_red</item>
+        <item name="cornerRadius">10dp</item>
+    </style>
+
+    <style name="MzButtonOutline" parent="Widget.MaterialComponents.Button.OutlinedButton">
+        <item name="android:minHeight">56dp</item>
+        <item name="android:textSize">18sp</item>
+        <item name="android:textColor">@color/mz_text</item>
+        <item name="strokeColor">@color/mz_red</item>
+        <item name="cornerRadius">10dp</item>
+    </style>
+
+    <style name="MzInput">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:layout_margin">4dp</item>
+        <item name="android:minHeight">52dp</item>
+        <item name="android:background">@drawable/bg_input</item>
+        <item name="android:paddingStart">12dp</item>
+        <item name="android:paddingEnd">12dp</item>
+        <item name="android:textColor">@color/mz_text</item>
+        <item name="android:textColorHint">@color/mz_text_dim</item>
+        <item name="android:textSize">18sp</item>
+    </style>
+</resources>

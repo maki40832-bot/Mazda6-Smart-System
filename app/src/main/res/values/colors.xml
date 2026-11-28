@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="mz_black">#FF0A0A0A</color>
+    <color name="mz_panel">#FF161616</color>
+    <color name="mz_panel_light">#FF222222</color>
+    <color name="mz_red">#FFC8102E</color>
+    <color name="mz_red_bright">#FFE8213B</color>
+    <color name="mz_red_dark">#FF6E0A16</color>
+    <color name="mz_text">#FFFFFFFF</color>
+    <color name="mz_text_dim">#FF9E9E9E</color>
+    <color name="mz_ok">#FF2ECC71</color>
+    <color name="mz_warn">#FFF5A623</color>
+</resources>

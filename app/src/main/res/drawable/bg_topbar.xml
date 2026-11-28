@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item><shape><solid android:color="@color/mz_black" /></shape></item>
+    <item android:gravity="bottom" android:height="2dp">
+        <shape><gradient android:angle="0" android:startColor="@color/mz_red" android:centerColor="@color/mz_red_bright" android:endColor="#000A0A0A" /></shape>
+    </item>
+</layer-list>

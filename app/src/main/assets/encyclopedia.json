@@ -1,0 +1,1255 @@
+{
+ "version": 1,
+ "source": "Compiled for Mazda6-Smart-System; photos fetched at runtime from Wikipedia/Wikimedia Commons",
+ "makers": [
+  {
+   "name": "Mazda",
+   "nameAr": "مازدا",
+   "country": "Japan",
+   "countryAr": "اليابان",
+   "founded": 1920,
+   "parent": "",
+   "wiki": "Mazda",
+   "models": [
+    {
+     "name": "Mazda6",
+     "years": "2002–",
+     "body": "sedan",
+     "wiki": "Mazda6"
+    },
+    {
+     "name": "Mazda3",
+     "years": "2003–",
+     "body": "hatchback",
+     "wiki": "Mazda3"
+    },
+    {
+     "name": "Mazda CX-5",
+     "years": "2012–",
+     "body": "suv",
+     "wiki": "Mazda CX-5"
+    },
+    {
+     "name": "Mazda MX-5",
+     "years": "1989–",
+     "body": "roadster",
+     "wiki": "Mazda MX-5"
+    },
+    {
+     "name": "Mazda CX-9",
+     "years": "2006–2023",
+     "body": "suv",
+     "wiki": "Mazda CX-9"
+    },
+    {
+     "name": "Mazda RX-7",
+     "years": "1978–2002",
+     "body": "coupe",
+     "wiki": "Mazda RX-7"
+    }
+   ]
+  },
+  {
+   "name": "Toyota",
+   "nameAr": "تويوتا",
+   "country": "Japan",
+   "countryAr": "اليابان",
+   "founded": 1937,
+   "parent": "",
+   "wiki": "Toyota",
+   "models": [
+    {
+     "name": "Toyota Camry",
+     "years": "1982–",
+     "body": "sedan",
+     "wiki": "Toyota Camry"
+    },
+    {
+     "name": "Toyota Corolla",
+     "years": "1966–",
+     "body": "sedan",
+     "wiki": "Toyota Corolla"
+    },
+    {
+     "name": "Toyota Land Cruiser",
+     "years": "1951–",
+     "body": "suv",
+     "wiki": "Toyota Land Cruiser"
+    },
+    {
+     "name": "Toyota Land Cruiser Prado",
+     "years": "1984–",
+     "body": "suv",
+     "wiki": "Toyota Land Cruiser Prado"
+    },
+    {
+     "name": "Toyota Hilux",
+     "years": "1968–",
+     "body": "pickup",
+     "wiki": "Toyota Hilux"
+    },
+    {
+     "name": "Toyota RAV4",
+     "years": "1994–",
+     "body": "suv",
+     "wiki": "Toyota RAV4"
+    }
+   ]
+  },
+  {
+   "name": "Nissan",
+   "nameAr": "نيسان",
+   "country": "Japan",
+   "countryAr": "اليابان",
+   "founded": 1933,
+   "parent": "",
+   "wiki": "Nissan",
+   "models": [
+    {
+     "name": "Nissan Patrol",
+     "years": "1951–",
+     "body": "suv",
+     "wiki": "Nissan Patrol"
+    },
+    {
+     "name": "Nissan Altima",
+     "years": "1992–",
+     "body": "sedan",
+     "wiki": "Nissan Altima"
+    },
+    {
+     "name": "Nissan Sunny",
+     "years": "1966–",
+     "body": "sedan",
+     "wiki": "Nissan Sunny"
+    },
+    {
+     "name": "Nissan X-Trail",
+     "years": "2000–",
+     "body": "suv",
+     "wiki": "Nissan X-Trail"
+    },
+    {
+     "name": "Nissan GT-R",
+     "years": "2007–",
+     "body": "coupe",
+     "wiki": "Nissan GT-R"
+    }
+   ]
+  },
+  {
+   "name": "Honda",
+   "nameAr": "هوندا",
+   "country": "Japan",
+   "countryAr": "اليابان",
+   "founded": 1948,
+   "parent": "",
+   "wiki": "Honda",
+   "models": [
+    {
+     "name": "Honda Civic",
+     "years": "1972–",
+     "body": "sedan",
+     "wiki": "Honda Civic"
+    },
+    {
+     "name": "Honda Accord",
+     "years": "1976–",
+     "body": "sedan",
+     "wiki": "Honda Accord"
+    },
+    {
+     "name": "Honda CR-V",
+     "years": "1995–",
+     "body": "suv",
+     "wiki": "Honda CR-V"
+    },
+    {
+     "name": "Honda NSX",
+     "years": "1990–",
+     "body": "coupe",
+     "wiki": "Honda NSX"
+    }
+   ]
+  },
+  {
+   "name": "Mitsubishi",
+   "nameAr": "ميتسوبيشي",
+   "country": "Japan",
+   "countryAr": "اليابان",
+   "founded": 1970,
+   "parent": "",
+   "wiki": "Mitsubishi Motors",
+   "models": [
+    {
+     "name": "Mitsubishi Pajero",
+     "years": "1982–2021",
+     "body": "suv",
+     "wiki": "Mitsubishi Pajero"
+    },
+    {
+     "name": "Mitsubishi Lancer",
+     "years": "1973–2017",
+     "body": "sedan",
+     "wiki": "Mitsubishi Lancer"
+    },
+    {
+     "name": "Mitsubishi Outlander",
+     "years": "2001–",
+     "body": "suv",
+     "wiki": "Mitsubishi Outlander"
+    }
+   ]
+  },
+  {
+   "name": "Subaru",
+   "nameAr": "سوبارو",
+   "country": "Japan",
+   "countryAr": "اليابان",
+   "founded": 1953,
+   "parent": "",
+   "wiki": "Subaru",
+   "models": [
+    {
+     "name": "Subaru Impreza",
+     "years": "1992–",
+     "body": "sedan",
+     "wiki": "Subaru Impreza"
+    },
+    {
+     "name": "Subaru Forester",
+     "years": "1997–",
+     "body": "suv",
+     "wiki": "Subaru Forester"
+    },
+    {
+     "name": "Subaru Outback",
+     "years": "1994–",
+     "body": "wagon",
+     "wiki": "Subaru Outback"
+    }
+   ]
+  },
+  {
+   "name": "Suzuki",
+   "nameAr": "سوزوكي",
+   "country": "Japan",
+   "countryAr": "اليابان",
+   "founded": 1909,
+   "parent": "",
+   "wiki": "Suzuki",
+   "models": [
+    {
+     "name": "Suzuki Swift",
+     "years": "1983–",
+     "body": "hatchback",
+     "wiki": "Suzuki Swift"
+    },
+    {
+     "name": "Suzuki Jimny",
+     "years": "1970–",
+     "body": "suv",
+     "wiki": "Suzuki Jimny"
+    },
+    {
+     "name": "Suzuki Vitara",
+     "years": "1988–",
+     "body": "suv",
+     "wiki": "Suzuki Vitara"
+    }
+   ]
+  },
+  {
+   "name": "Isuzu",
+   "nameAr": "إيسوزو",
+   "country": "Japan",
+   "countryAr": "اليابان",
+   "founded": 1916,
+   "parent": "",
+   "wiki": "Isuzu Motors",
+   "models": [
+    {
+     "name": "Isuzu D-Max",
+     "years": "2002–",
+     "body": "pickup",
+     "wiki": "Isuzu D-Max"
+    },
+    {
+     "name": "Isuzu MU-X",
+     "years": "2013–",
+     "body": "suv",
+     "wiki": "Isuzu MU-X"
+    }
+   ]
+  },
+  {
+   "name": "Lexus",
+   "nameAr": "لكزس",
+   "country": "Japan",
+   "countryAr": "اليابان",
+   "founded": 1989,
+   "parent": "Toyota",
+   "wiki": "Lexus",
+   "models": [
+    {
+     "name": "Lexus LS",
+     "years": "1989–",
+     "body": "sedan",
+     "wiki": "Lexus LS"
+    },
+    {
+     "name": "Lexus ES",
+     "years": "1989–",
+     "body": "sedan",
+     "wiki": "Lexus ES"
+    },
+    {
+     "name": "Lexus LX",
+     "years": "1995–",
+     "body": "suv",
+     "wiki": "Lexus LX"
+    },
+    {
+     "name": "Lexus RX",
+     "years": "1998–",
+     "body": "suv",
+     "wiki": "Lexus RX"
+    }
+   ]
+  },
+  {
+   "name": "Infiniti",
+   "nameAr": "إنفينيتي",
+   "country": "Japan",
+   "countryAr": "اليابان",
+   "founded": 1989,
+   "parent": "Nissan",
+   "wiki": "Infiniti",
+   "models": [
+    {
+     "name": "Infiniti QX80",
+     "years": "2013–",
+     "body": "suv",
+     "wiki": "Infiniti QX80"
+    },
+    {
+     "name": "Infiniti Q50",
+     "years": "2013–",
+     "body": "sedan",
+     "wiki": "Infiniti Q50"
+    }
+   ]
+  },
+  {
+   "name": "Hyundai",
+   "nameAr": "هيونداي",
+   "country": "South Korea",
+   "countryAr": "كوريا الجنوبية",
+   "founded": 1967,
+   "parent": "",
+   "wiki": "Hyundai Motor Company",
+   "models": [
+    {
+     "name": "Hyundai Elantra",
+     "years": "1990–",
+     "body": "sedan",
+     "wiki": "Hyundai Elantra"
+    },
+    {
+     "name": "Hyundai Sonata",
+     "years": "1985–",
+     "body": "sedan",
+     "wiki": "Hyundai Sonata"
+    },
+    {
+     "name": "Hyundai Accent",
+     "years": "1994–",
+     "body": "sedan",
+     "wiki": "Hyundai Accent"
+    },
+    {
+     "name": "Hyundai Tucson",
+     "years": "2004–",
+     "body": "suv",
+     "wiki": "Hyundai Tucson"
+    },
+    {
+     "name": "Hyundai Santa Fe",
+     "years": "2000–",
+     "body": "suv",
+     "wiki": "Hyundai Santa Fe"
+    }
+   ]
+  },
+  {
+   "name": "Kia",
+   "nameAr": "كيا",
+   "country": "South Korea",
+   "countryAr": "كوريا الجنوبية",
+   "founded": 1944,
+   "parent": "Hyundai Motor Group",
+   "wiki": "Kia",
+   "models": [
+    {
+     "name": "Kia Sportage",
+     "years": "1993–",
+     "body": "suv",
+     "wiki": "Kia Sportage"
+    },
+    {
+     "name": "Kia Sorento",
+     "years": "2002–",
+     "body": "suv",
+     "wiki": "Kia Sorento"
+    },
+    {
+     "name": "Kia Cerato",
+     "years": "2003–",
+     "body": "sedan",
+     "wiki": "Kia Forte"
+    },
+    {
+     "name": "Kia K5",
+     "years": "2000–",
+     "body": "sedan",
+     "wiki": "Kia K5"
+    },
+    {
+     "name": "Kia Rio",
+     "years": "1999–",
+     "body": "hatchback",
+     "wiki": "Kia Rio"
+    }
+   ]
+  },
+  {
+   "name": "Genesis",
+   "nameAr": "جينيسيس",
+   "country": "South Korea",
+   "countryAr": "كوريا الجنوبية",
+   "founded": 2015,
+   "parent": "Hyundai Motor Group",
+   "wiki": "Genesis Motor",
+   "models": [
+    {
+     "name": "Genesis G80",
+     "years": "2016–",
+     "body": "sedan",
+     "wiki": "Genesis G80"
+    },
+    {
+     "name": "Genesis GV80",
+     "years": "2020–",
+     "body": "suv",
+     "wiki": "Genesis GV80"
+    }
+   ]
+  },
+  {
+   "name": "BMW",
+   "nameAr": "بي إم دبليو",
+   "country": "Germany",
+   "countryAr": "ألمانيا",
+   "founded": 1916,
+   "parent": "",
+   "wiki": "BMW",
+   "models": [
+    {
+     "name": "BMW 3 Series",
+     "years": "1975–",
+     "body": "sedan",
+     "wiki": "BMW 3 Series"
+    },
+    {
+     "name": "BMW 5 Series",
+     "years": "1972–",
+     "body": "sedan",
+     "wiki": "BMW 5 Series"
+    },
+    {
+     "name": "BMW 7 Series",
+     "years": "1977–",
+     "body": "sedan",
+     "wiki": "BMW 7 Series"
+    },
+    {
+     "name": "BMW X5",
+     "years": "1999–",
+     "body": "suv",
+     "wiki": "BMW X5"
+    }
+   ]
+  },
+  {
+   "name": "Mercedes-Benz",
+   "nameAr": "مرسيدس-بنز",
+   "country": "Germany",
+   "countryAr": "ألمانيا",
+   "founded": 1926,
+   "parent": "Mercedes-Benz Group",
+   "wiki": "Mercedes-Benz",
+   "models": [
+    {
+     "name": "Mercedes-Benz C-Class",
+     "years": "1993–",
+     "body": "sedan",
+     "wiki": "Mercedes-Benz C-Class"
+    },
+    {
+     "name": "Mercedes-Benz E-Class",
+     "years": "1993–",
+     "body": "sedan",
+     "wiki": "Mercedes-Benz E-Class"
+    },
+    {
+     "name": "Mercedes-Benz S-Class",
+     "years": "1972–",
+     "body": "sedan",
+     "wiki": "Mercedes-Benz S-Class"
+    },
+    {
+     "name": "Mercedes-Benz G-Class",
+     "years": "1979–",
+     "body": "suv",
+     "wiki": "Mercedes-Benz G-Class"
+    }
+   ]
+  },
+  {
+   "name": "Audi",
+   "nameAr": "أودي",
+   "country": "Germany",
+   "countryAr": "ألمانيا",
+   "founded": 1909,
+   "parent": "Volkswagen Group",
+   "wiki": "Audi",
+   "models": [
+    {
+     "name": "Audi A4",
+     "years": "1994–",
+     "body": "sedan",
+     "wiki": "Audi A4"
+    },
+    {
+     "name": "Audi A6",
+     "years": "1994–",
+     "body": "sedan",
+     "wiki": "Audi A6"
+    },
+    {
+     "name": "Audi Q7",
+     "years": "2005–",
+     "body": "suv",
+     "wiki": "Audi Q7"
+    },
+    {
+     "name": "Audi R8",
+     "years": "2006–2024",
+     "body": "coupe",
+     "wiki": "Audi R8"
+    }
+   ]
+  },
+  {
+   "name": "Volkswagen",
+   "nameAr": "فولكس فاجن",
+   "country": "Germany",
+   "countryAr": "ألمانيا",
+   "founded": 1937,
+   "parent": "Volkswagen Group",
+   "wiki": "Volkswagen",
+   "models": [
+    {
+     "name": "Volkswagen Golf",
+     "years": "1974–",
+     "body": "hatchback",
+     "wiki": "Volkswagen Golf"
+    },
+    {
+     "name": "Volkswagen Passat",
+     "years": "1973–",
+     "body": "sedan",
+     "wiki": "Volkswagen Passat"
+    },
+    {
+     "name": "Volkswagen Beetle",
+     "years": "1938–2003",
+     "body": "coupe",
+     "wiki": "Volkswagen Beetle"
+    },
+    {
+     "name": "Volkswagen Tiguan",
+     "years": "2007–",
+     "body": "suv",
+     "wiki": "Volkswagen Tiguan"
+    },
+    {
+     "name": "Volkswagen Touareg",
+     "years": "2002–",
+     "body": "suv",
+     "wiki": "Volkswagen Touareg"
+    }
+   ]
+  },
+  {
+   "name": "Porsche",
+   "nameAr": "بورشه",
+   "country": "Germany",
+   "countryAr": "ألمانيا",
+   "founded": 1931,
+   "parent": "Volkswagen Group",
+   "wiki": "Porsche",
+   "models": [
+    {
+     "name": "Porsche 911",
+     "years": "1964–",
+     "body": "coupe",
+     "wiki": "Porsche 911"
+    },
+    {
+     "name": "Porsche Cayenne",
+     "years": "2002–",
+     "body": "suv",
+     "wiki": "Porsche Cayenne"
+    },
+    {
+     "name": "Porsche Panamera",
+     "years": "2009–",
+     "body": "sedan",
+     "wiki": "Porsche Panamera"
+    }
+   ]
+  },
+  {
+   "name": "Ford",
+   "nameAr": "فورد",
+   "country": "USA",
+   "countryAr": "الولايات المتحدة",
+   "founded": 1903,
+   "parent": "",
+   "wiki": "Ford Motor Company",
+   "models": [
+    {
+     "name": "Ford Mustang",
+     "years": "1964–",
+     "body": "coupe",
+     "wiki": "Ford Mustang"
+    },
+    {
+     "name": "Ford F-Series",
+     "years": "1948–",
+     "body": "pickup",
+     "wiki": "Ford F-Series"
+    },
+    {
+     "name": "Ford Explorer",
+     "years": "1990–",
+     "body": "suv",
+     "wiki": "Ford Explorer"
+    },
+    {
+     "name": "Ford Expedition",
+     "years": "1996–",
+     "body": "suv",
+     "wiki": "Ford Expedition"
+    },
+    {
+     "name": "Ford Model T",
+     "years": "1908–1927",
+     "body": "sedan",
+     "wiki": "Ford Model T"
+    }
+   ]
+  },
+  {
+   "name": "Chevrolet",
+   "nameAr": "شفروليه",
+   "country": "USA",
+   "countryAr": "الولايات المتحدة",
+   "founded": 1911,
+   "parent": "General Motors",
+   "wiki": "Chevrolet",
+   "models": [
+    {
+     "name": "Chevrolet Tahoe",
+     "years": "1992–",
+     "body": "suv",
+     "wiki": "Chevrolet Tahoe"
+    },
+    {
+     "name": "Chevrolet Silverado",
+     "years": "1998–",
+     "body": "pickup",
+     "wiki": "Chevrolet Silverado"
+    },
+    {
+     "name": "Chevrolet Camaro",
+     "years": "1966–2024",
+     "body": "coupe",
+     "wiki": "Chevrolet Camaro"
+    },
+    {
+     "name": "Chevrolet Corvette",
+     "years": "1953–",
+     "body": "coupe",
+     "wiki": "Chevrolet Corvette"
+    },
+    {
+     "name": "Chevrolet Malibu",
+     "years": "1964–2024",
+     "body": "sedan",
+     "wiki": "Chevrolet Malibu"
+    }
+   ]
+  },
+  {
+   "name": "GMC",
+   "nameAr": "جي إم سي",
+   "country": "USA",
+   "countryAr": "الولايات المتحدة",
+   "founded": 1911,
+   "parent": "General Motors",
+   "wiki": "GMC (automobile)",
+   "models": [
+    {
+     "name": "GMC Yukon",
+     "years": "1991–",
+     "body": "suv",
+     "wiki": "GMC Yukon"
+    },
+    {
+     "name": "GMC Acadia",
+     "years": "2006–",
+     "body": "suv",
+     "wiki": "GMC Acadia"
+    }
+   ]
+  },
+  {
+   "name": "Cadillac",
+   "nameAr": "كاديلاك",
+   "country": "USA",
+   "countryAr": "الولايات المتحدة",
+   "founded": 1902,
+   "parent": "General Motors",
+   "wiki": "Cadillac",
+   "models": [
+    {
+     "name": "Cadillac Escalade",
+     "years": "1998–",
+     "body": "suv",
+     "wiki": "Cadillac Escalade"
+    },
+    {
+     "name": "Cadillac CTS",
+     "years": "2002–2019",
+     "body": "sedan",
+     "wiki": "Cadillac CTS"
+    }
+   ]
+  },
+  {
+   "name": "Dodge",
+   "nameAr": "دودج",
+   "country": "USA",
+   "countryAr": "الولايات المتحدة",
+   "founded": 1900,
+   "parent": "Stellantis",
+   "wiki": "Dodge",
+   "models": [
+    {
+     "name": "Dodge Charger",
+     "years": "1966–",
+     "body": "sedan",
+     "wiki": "Dodge Charger"
+    },
+    {
+     "name": "Dodge Challenger",
+     "years": "1970–2023",
+     "body": "coupe",
+     "wiki": "Dodge Challenger"
+    },
+    {
+     "name": "Dodge Durango",
+     "years": "1997–",
+     "body": "suv",
+     "wiki": "Dodge Durango"
+    }
+   ]
+  },
+  {
+   "name": "Jeep",
+   "nameAr": "جيب",
+   "country": "USA",
+   "countryAr": "الولايات المتحدة",
+   "founded": 1941,
+   "parent": "Stellantis",
+   "wiki": "Jeep",
+   "models": [
+    {
+     "name": "Jeep Wrangler",
+     "years": "1986–",
+     "body": "suv",
+     "wiki": "Jeep Wrangler"
+    },
+    {
+     "name": "Jeep Grand Cherokee",
+     "years": "1992–",
+     "body": "suv",
+     "wiki": "Jeep Grand Cherokee"
+    },
+    {
+     "name": "Jeep Cherokee",
+     "years": "1974–",
+     "body": "suv",
+     "wiki": "Jeep Cherokee"
+    }
+   ]
+  },
+  {
+   "name": "Tesla",
+   "nameAr": "تسلا",
+   "country": "USA",
+   "countryAr": "الولايات المتحدة",
+   "founded": 2003,
+   "parent": "",
+   "wiki": "Tesla, Inc.",
+   "models": [
+    {
+     "name": "Tesla Model S",
+     "years": "2012–",
+     "body": "sedan",
+     "wiki": "Tesla Model S"
+    },
+    {
+     "name": "Tesla Model 3",
+     "years": "2017–",
+     "body": "sedan",
+     "wiki": "Tesla Model 3"
+    },
+    {
+     "name": "Tesla Model Y",
+     "years": "2020–",
+     "body": "suv",
+     "wiki": "Tesla Model Y"
+    }
+   ]
+  },
+  {
+   "name": "Land Rover",
+   "nameAr": "لاند روفر",
+   "country": "United Kingdom",
+   "countryAr": "المملكة المتحدة",
+   "founded": 1948,
+   "parent": "Tata Motors",
+   "wiki": "Land Rover",
+   "models": [
+    {
+     "name": "Range Rover",
+     "years": "1970–",
+     "body": "suv",
+     "wiki": "Range Rover"
+    },
+    {
+     "name": "Land Rover Defender",
+     "years": "1983–",
+     "body": "suv",
+     "wiki": "Land Rover Defender"
+    },
+    {
+     "name": "Land Rover Discovery",
+     "years": "1989–",
+     "body": "suv",
+     "wiki": "Land Rover Discovery"
+    }
+   ]
+  },
+  {
+   "name": "Jaguar",
+   "nameAr": "جاكوار",
+   "country": "United Kingdom",
+   "countryAr": "المملكة المتحدة",
+   "founded": 1922,
+   "parent": "Tata Motors",
+   "wiki": "Jaguar Cars",
+   "models": [
+    {
+     "name": "Jaguar E-Type",
+     "years": "1961–1975",
+     "body": "coupe",
+     "wiki": "Jaguar E-Type"
+    },
+    {
+     "name": "Jaguar XJ",
+     "years": "1968–2019",
+     "body": "sedan",
+     "wiki": "Jaguar XJ"
+    },
+    {
+     "name": "Jaguar F-Type",
+     "years": "2013–2024",
+     "body": "coupe",
+     "wiki": "Jaguar F-Type"
+    }
+   ]
+  },
+  {
+   "name": "Rolls-Royce",
+   "nameAr": "رولز-رويس",
+   "country": "United Kingdom",
+   "countryAr": "المملكة المتحدة",
+   "founded": 1906,
+   "parent": "BMW",
+   "wiki": "Rolls-Royce Motor Cars",
+   "models": [
+    {
+     "name": "Rolls-Royce Phantom",
+     "years": "1925–",
+     "body": "sedan",
+     "wiki": "Rolls-Royce Phantom"
+    },
+    {
+     "name": "Rolls-Royce Ghost",
+     "years": "2009–",
+     "body": "sedan",
+     "wiki": "Rolls-Royce Ghost"
+    },
+    {
+     "name": "Rolls-Royce Cullinan",
+     "years": "2018–",
+     "body": "suv",
+     "wiki": "Rolls-Royce Cullinan"
+    }
+   ]
+  },
+  {
+   "name": "Bentley",
+   "nameAr": "بنتلي",
+   "country": "United Kingdom",
+   "countryAr": "المملكة المتحدة",
+   "founded": 1919,
+   "parent": "Volkswagen Group",
+   "wiki": "Bentley",
+   "models": [
+    {
+     "name": "Bentley Continental GT",
+     "years": "2003–",
+     "body": "coupe",
+     "wiki": "Bentley Continental GT"
+    },
+    {
+     "name": "Bentley Bentayga",
+     "years": "2015–",
+     "body": "suv",
+     "wiki": "Bentley Bentayga"
+    }
+   ]
+  },
+  {
+   "name": "MG",
+   "nameAr": "إم جي",
+   "country": "United Kingdom",
+   "countryAr": "المملكة المتحدة",
+   "founded": 1924,
+   "parent": "SAIC Motor",
+   "wiki": "MG Motor",
+   "models": [
+    {
+     "name": "MG ZS",
+     "years": "2017–",
+     "body": "suv",
+     "wiki": "MG ZS (SUV)"
+    },
+    {
+     "name": "MG HS",
+     "years": "2018–",
+     "body": "suv",
+     "wiki": "MG HS"
+    }
+   ]
+  },
+  {
+   "name": "Ferrari",
+   "nameAr": "فيراري",
+   "country": "Italy",
+   "countryAr": "إيطاليا",
+   "founded": 1939,
+   "parent": "",
+   "wiki": "Ferrari",
+   "models": [
+    {
+     "name": "Ferrari Testarossa",
+     "years": "1984–1991",
+     "body": "coupe",
+     "wiki": "Ferrari Testarossa"
+    },
+    {
+     "name": "Ferrari F40",
+     "years": "1987–1992",
+     "body": "coupe",
+     "wiki": "Ferrari F40"
+    },
+    {
+     "name": "Ferrari Roma",
+     "years": "2019–",
+     "body": "coupe",
+     "wiki": "Ferrari Roma"
+    }
+   ]
+  },
+  {
+   "name": "Lamborghini",
+   "nameAr": "لامبورغيني",
+   "country": "Italy",
+   "countryAr": "إيطاليا",
+   "founded": 1963,
+   "parent": "Volkswagen Group",
+   "wiki": "Lamborghini",
+   "models": [
+    {
+     "name": "Lamborghini Countach",
+     "years": "1974–1990",
+     "body": "coupe",
+     "wiki": "Lamborghini Countach"
+    },
+    {
+     "name": "Lamborghini Aventador",
+     "years": "2011–2022",
+     "body": "coupe",
+     "wiki": "Lamborghini Aventador"
+    },
+    {
+     "name": "Lamborghini Urus",
+     "years": "2018–",
+     "body": "suv",
+     "wiki": "Lamborghini Urus"
+    }
+   ]
+  },
+  {
+   "name": "Fiat",
+   "nameAr": "فيات",
+   "country": "Italy",
+   "countryAr": "إيطاليا",
+   "founded": 1899,
+   "parent": "Stellantis",
+   "wiki": "Fiat",
+   "models": [
+    {
+     "name": "Fiat 500",
+     "years": "2007–",
+     "body": "hatchback",
+     "wiki": "Fiat 500 (2007)"
+    },
+    {
+     "name": "Fiat Panda",
+     "years": "1980–",
+     "body": "hatchback",
+     "wiki": "Fiat Panda"
+    }
+   ]
+  },
+  {
+   "name": "Peugeot",
+   "nameAr": "بيجو",
+   "country": "France",
+   "countryAr": "فرنسا",
+   "founded": 1810,
+   "parent": "Stellantis",
+   "wiki": "Peugeot",
+   "models": [
+    {
+     "name": "Peugeot 208",
+     "years": "2012–",
+     "body": "hatchback",
+     "wiki": "Peugeot 208"
+    },
+    {
+     "name": "Peugeot 3008",
+     "years": "2008–",
+     "body": "suv",
+     "wiki": "Peugeot 3008"
+    },
+    {
+     "name": "Peugeot 508",
+     "years": "2010–",
+     "body": "sedan",
+     "wiki": "Peugeot 508"
+    }
+   ]
+  },
+  {
+   "name": "Renault",
+   "nameAr": "رينو",
+   "country": "France",
+   "countryAr": "فرنسا",
+   "founded": 1899,
+   "parent": "",
+   "wiki": "Renault",
+   "models": [
+    {
+     "name": "Renault Clio",
+     "years": "1990–",
+     "body": "hatchback",
+     "wiki": "Renault Clio"
+    },
+    {
+     "name": "Renault Mégane",
+     "years": "1995–",
+     "body": "hatchback",
+     "wiki": "Renault Mégane"
+    }
+   ]
+  },
+  {
+   "name": "Škoda",
+   "nameAr": "سكودا",
+   "country": "Czech Republic",
+   "countryAr": "التشيك",
+   "founded": 1895,
+   "parent": "Volkswagen Group",
+   "wiki": "Škoda Auto",
+   "models": [
+    {
+     "name": "Škoda Octavia",
+     "years": "1996–",
+     "body": "sedan",
+     "wiki": "Škoda Octavia"
+    },
+    {
+     "name": "Škoda Superb",
+     "years": "2001–",
+     "body": "sedan",
+     "wiki": "Škoda Superb"
+    }
+   ]
+  },
+  {
+   "name": "Volvo",
+   "nameAr": "فولفو",
+   "country": "Sweden",
+   "countryAr": "السويد",
+   "founded": 1927,
+   "parent": "Geely",
+   "wiki": "Volvo Cars",
+   "models": [
+    {
+     "name": "Volvo 240",
+     "years": "1974–1993",
+     "body": "sedan",
+     "wiki": "Volvo 240"
+    },
+    {
+     "name": "Volvo XC90",
+     "years": "2002–",
+     "body": "suv",
+     "wiki": "Volvo XC90"
+    },
+    {
+     "name": "Volvo S60",
+     "years": "2000–",
+     "body": "sedan",
+     "wiki": "Volvo S60"
+    }
+   ]
+  },
+  {
+   "name": "Geely",
+   "nameAr": "جيلي",
+   "country": "China",
+   "countryAr": "الصين",
+   "founded": 1986,
+   "parent": "",
+   "wiki": "Geely",
+   "models": [
+    {
+     "name": "Geely Coolray",
+     "years": "2018–",
+     "body": "suv",
+     "wiki": "Geely Coolray"
+    },
+    {
+     "name": "Geely Emgrand",
+     "years": "2009–",
+     "body": "sedan",
+     "wiki": "Geely Emgrand"
+    }
+   ]
+  },
+  {
+   "name": "Chery",
+   "nameAr": "شيري",
+   "country": "China",
+   "countryAr": "الصين",
+   "founded": 1997,
+   "parent": "",
+   "wiki": "Chery",
+   "models": [
+    {
+     "name": "Chery Tiggo 7",
+     "years": "2016–",
+     "body": "suv",
+     "wiki": "Chery Tiggo 7"
+    },
+    {
+     "name": "Chery Tiggo 8",
+     "years": "2018–",
+     "body": "suv",
+     "wiki": "Chery Tiggo 8"
+    }
+   ]
+  },
+  {
+   "name": "Changan",
+   "nameAr": "شانجان",
+   "country": "China",
+   "countryAr": "الصين",
+   "founded": 1862,
+   "parent": "",
+   "wiki": "Changan Automobile",
+   "models": [
+    {
+     "name": "Changan CS35",
+     "years": "2012–",
+     "body": "suv",
+     "wiki": "Changan CS35"
+    },
+    {
+     "name": "Changan CS75",
+     "years": "2014–",
+     "body": "suv",
+     "wiki": "Changan CS75"
+    }
+   ]
+  },
+  {
+   "name": "BYD",
+   "nameAr": "بي واي دي",
+   "country": "China",
+   "countryAr": "الصين",
+   "founded": 2003,
+   "parent": "BYD Company",
+   "wiki": "BYD Auto",
+   "models": [
+    {
+     "name": "BYD Han",
+     "years": "2020–",
+     "body": "sedan",
+     "wiki": "BYD Han"
+    },
+    {
+     "name": "BYD Atto 3",
+     "years": "2022–",
+     "body": "suv",
+     "wiki": "BYD Atto 3"
+    },
+    {
+     "name": "BYD Seal",
+     "years": "2022–",
+     "body": "sedan",
+     "wiki": "BYD Seal"
+    }
+   ]
+  }
+ ]
+}

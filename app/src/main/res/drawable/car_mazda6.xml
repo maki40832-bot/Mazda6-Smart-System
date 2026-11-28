@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="400dp" android:height="170dp"
+    android:viewportWidth="400" android:viewportHeight="170">
+    <!-- ground shadow -->
+    <path android:fillColor="#66000000"
+        android:pathData="M30,146 a170,12 0 1,0 340,0 a170,12 0 1,0 -340,0z" />
+    <!-- body -->
+    <path android:pathData="M20,112 L22,92 Q25,81 46,77 L112,68 Q142,48 176,37 Q200,31 240,33 Q284,35 314,62 L360,70 Q386,75 389,93 L391,112 Q391,120 381,120 L346,120 A30,30 0 0,0 286,120 L130,120 A30,30 0 0,0 70,120 L29,120 Q20,120 20,112 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:type="linear" android:startX="200" android:startY="32" android:endX="200" android:endY="122">
+                <item android:offset="0" android:color="#FFF0263D" />
+                <item android:offset="0.45" android:color="#FFC8102E" />
+                <item android:offset="1" android:color="#FF6E0A16" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <!-- windows -->
+    <path android:fillColor="#FF151A22"
+        android:pathData="M126,68 L180,45 Q205,39 238,40 Q268,42 296,64 Z" />
+    <path android:fillColor="#33FFFFFF"
+        android:pathData="M150,60 L182,47 Q200,43 214,42 L206,62 Z" />
+    <!-- B-pillar -->
+    <path android:fillColor="#FF0E0E0E" android:pathData="M214,40 L220,40 L220,66 L214,66 Z" />
+    <!-- shoulder line highlight -->
+    <path android:strokeColor="#88FF6B7A" android:strokeWidth="2" android:fillColor="#00000000"
+        android:pathData="M40,90 Q200,80 372,84" />
+    <!-- door lines & handles -->
+    <path android:strokeColor="#55000000" android:strokeWidth="1.5" android:fillColor="#00000000"
+        android:pathData="M217,68 L214,116 M140,70 L138,116 M292,66 L290,112" />
+    <path android:fillColor="#FFB0B0B0" android:pathData="M196,86 h12 v3 h-12z M270,85 h12 v3 h-12z" />
+    <!-- side mirror -->
+    <path android:fillColor="#FF9C0C22" android:pathData="M290,64 L304,62 L306,70 L292,71 Z" />
+    <!-- headlight (front, right) -->
+    <path android:fillColor="#FFEFF6FF" android:pathData="M360,77 L385,85 L382,92 L358,87 Z" />
+    <!-- tail light (rear, left) -->
+    <path android:fillColor="#FFFF3B30" android:pathData="M22,88 L40,83 L40,94 L21,97 Z" />
+    <!-- lower grille / bumper -->
+    <path android:fillColor="#FF111111" android:pathData="M366,100 L390,100 L391,110 L368,110 Z" />
+    <!-- wheels -->
+    <path android:fillColor="#FF0B0B0B" android:pathData="M76,120 a24,24 0 1,0 48,0 a24,24 0 1,0 -48,0z M292,120 a24,24 0 1,0 48,0 a24,24 0 1,0 -48,0z" />
+    <path android:fillColor="#FF8E8E93" android:pathData="M85,120 a15,15 0 1,0 30,0 a15,15 0 1,0 -30,0z M301,120 a15,15 0 1,0 30,0 a15,15 0 1,0 -30,0z" />
+    <path android:fillColor="#FF3A3A3C" android:pathData="M94,120 a6,6 0 1,0 12,0 a6,6 0 1,0 -12,0z M310,120 a6,6 0 1,0 12,0 a6,6 0 1,0 -12,0z" />
+    <path android:fillColor="#FFC8102E" android:pathData="M86,118 h6 v4 h-6z M302,118 h6 v4 h-6z" />
+</vector>

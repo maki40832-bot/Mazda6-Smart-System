@@ -1,0 +1,197 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/mz_black"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="58dp"
+        android:background="@drawable/bg_topbar"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="18dp"
+        android:paddingEnd="12dp">
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:letterSpacing="0.12"
+            android:maxLines="1"
+            android:text="@string/brand_title"
+            android:textColor="@color/mz_text"
+            android:textSize="21sp"
+            android:textStyle="bold|italic" />
+
+        <TextView
+            android:id="@+id/txt_obd_status"
+            android:layout_width="wrap_content"
+            android:layout_height="42dp"
+            android:layout_marginEnd="12dp"
+            android:background="@drawable/bg_pill"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:paddingStart="14dp"
+            android:paddingEnd="14dp"
+            android:text="@string/obd_disconnected"
+            android:textColor="@color/mz_text_dim"
+            android:textSize="15sp" />
+
+        <TextClock
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="14dp"
+            android:format12Hour="EEE d MMM"
+            android:format24Hour="EEE d MMM"
+            android:textColor="@color/mz_text_dim"
+            android:textSize="16sp" />
+
+        <TextClock
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="14dp"
+            android:format12Hour="h:mm"
+            android:format24Hour="HH:mm"
+            android:textColor="@color/mz_text"
+            android:textSize="26sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/btn_lang"
+            android:layout_width="54dp"
+            android:layout_height="42dp"
+            android:background="@drawable/bg_pill"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:text="@string/lang_toggle"
+            android:textColor="@color/mz_text"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/txt_alerts"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/mz_red_dark"
+        android:clickable="true"
+        android:drawablePadding="8dp"
+        android:focusable="true"
+        android:gravity="center_vertical"
+        android:paddingStart="16dp"
+        android:paddingTop="6dp"
+        android:paddingEnd="16dp"
+        android:paddingBottom="6dp"
+        android:textColor="@color/mz_text"
+        android:textSize="16sp"
+        android:textStyle="bold"
+        android:visibility="gone" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:orientation="horizontal"
+        android:padding="8dp">
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_marginEnd="8dp"
+            android:layout_weight="1.15"
+            android:background="@drawable/bg_hero"
+            android:gravity="center_horizontal"
+            android:orientation="vertical"
+            android:padding="10dp">
+
+            <TextView
+                android:id="@+id/txt_car_name"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/car_model"
+                android:textColor="@color/mz_text"
+                android:textSize="26sp"
+                android:textStyle="bold|italic" />
+
+            <TextView
+                android:id="@+id/txt_car_sub"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/car_sub"
+                android:textColor="@color/mz_red_bright"
+                android:textSize="15sp" />
+
+            <ImageView
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:adjustViewBounds="true"
+                android:contentDescription="@string/car_model"
+                android:scaleType="fitCenter"
+                android:src="@drawable/car_mazda6" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="118dp"
+                android:orientation="horizontal">
+                <com.naseem.mazda6smart.ui.GaugeView android:id="@+id/gauge_rpm" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" />
+                <com.naseem.mazda6smart.ui.GaugeView android:id="@+id/gauge_speed" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" />
+                <com.naseem.mazda6smart.ui.GaugeView android:id="@+id/gauge_coolant" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" />
+                <com.naseem.mazda6smart.ui.GaugeView android:id="@+id/gauge_voltage" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:orientation="vertical">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:orientation="horizontal">
+                <LinearLayout android:id="@+id/tile_engine" style="@style/MzTile">
+                    <ImageView android:src="@drawable/ic_engine" android:contentDescription="@string/menu_engine" style="@style/MzTileIcon" />
+                    <TextView android:text="@string/menu_engine" style="@style/MzTileText" />
+                </LinearLayout>
+                <LinearLayout android:id="@+id/tile_diagnostics" style="@style/MzTile">
+                    <ImageView android:src="@drawable/ic_diagnostics" android:contentDescription="@string/menu_diagnostics" style="@style/MzTileIcon" />
+                    <TextView android:text="@string/menu_diagnostics" style="@style/MzTileText" />
+                </LinearLayout>
+                <LinearLayout android:id="@+id/tile_battery" style="@style/MzTile">
+                    <ImageView android:src="@drawable/ic_battery" android:contentDescription="@string/menu_battery" style="@style/MzTileIcon" />
+                    <TextView android:text="@string/menu_battery" style="@style/MzTileText" />
+                </LinearLayout>
+            </LinearLayout>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:orientation="horizontal">
+                <LinearLayout android:id="@+id/tile_trips" style="@style/MzTile">
+                    <ImageView android:src="@drawable/ic_trips" android:contentDescription="@string/menu_trips" style="@style/MzTileIcon" />
+                    <TextView android:text="@string/menu_trips" style="@style/MzTileText" />
+                </LinearLayout>
+                <LinearLayout android:id="@+id/tile_comfort" style="@style/MzTile">
+                    <ImageView android:src="@drawable/ic_comfort" android:contentDescription="@string/menu_comfort" style="@style/MzTileIcon" />
+                    <TextView android:text="@string/menu_comfort" style="@style/MzTileText" />
+                </LinearLayout>
+                <LinearLayout android:id="@+id/tile_media" style="@style/MzTile">
+                    <ImageView android:src="@drawable/ic_music" android:contentDescription="@string/menu_media" style="@style/MzTileIcon" />
+                    <TextView android:text="@string/menu_media" style="@style/MzTileText" />
+                </LinearLayout>
+            </LinearLayout>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:orientation="horizontal">
+                <LinearLayout android:id="@+id/tile_maintenance" style="@style/MzTile">
+                    <ImageView android:src="@drawable/ic_maintenance" android:contentDescription="@string/menu_maintenance" style="@style/MzTileIcon" />
+                    <TextView android:text="@string/menu_maintenance" style="@style/MzTileText" />
+                </LinearLayout>
+                <LinearLayout android:id="@+id/tile_encyclopedia" style="@style/MzTile">
+                    <ImageView android:src="@drawable/ic_encyclopedia" android:contentDescription="@string/menu_encyclopedia" style="@style/MzTileIcon" />
+                    <TextView android:text="@string/menu_encyclopedia" style="@style/MzTileText" />
+                </LinearLayout>
+                <LinearLayout android:id="@+id/tile_settings" style="@style/MzTile">
+                    <ImageView android:src="@drawable/ic_settings" android:contentDescription="@string/menu_settings" style="@style/MzTileIcon" />
+                    <TextView android:text="@string/menu_settings" style="@style/MzTileText" />
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>
