@@ -15,7 +15,6 @@ UA = {"User-Agent": "Mazda6SmartSystem/3.0 (https://github.com/maki40832-bot/Maz
 ROOT = os.path.join(os.path.dirname(__file__), "..", "app", "src", "main", "assets")
 OUT = os.path.join(ROOT, "photos")
 os.makedirs(os.path.join(OUT, "models"), exist_ok=True)
-os.makedirs(os.path.join(OUT, "candidates"), exist_ok=True)
 credits = {}
 
 def slug(s): return re.sub(r"[^a-z0-9]+", "_", s.lower()).strip("_")
@@ -67,70 +66,42 @@ def red_score(im):
     return red / len(px)
 
 # ---------- 1. encyclopedia model photos ----------
+LOG = []
+cred_path = os.path.join(OUT, "credits.json")
+if os.path.exists(cred_path):
+    credits.update(json.load(open(cred_path, encoding="utf-8")))
 enc = json.load(open(os.path.join(ROOT, "encyclopedia.json"), encoding="utf-8"))
-titles = []
 for m in enc["makers"]:
-    for mo in m["models"]: titles.append(mo["wiki"])
-for i in range(0, len(titles), 20):
-    batch = titles[i:i + 20]
-    r = get("https://en.wikipedia.org/w/api.php", action="query", format="json", prop="pageimages",
-            piprop="name", redirects=1, titles="|".join(batch))
-    if not r: continue
-    q = r.json().get("query", {})
-    back = {n["to"]: n["from"] for n in q.get("redirects", [])}
-    back.update({n["to"]: n["from"] for n in q.get("normalized", [])})
-    names = {}
-    for p in q.get("pages", {}).values():
-        if "pageimage" in p:
-            t = p["title"]; t = back.get(t, t); t = back.get(t, t)
-            names["File:" + p["pageimage"]] = t
-    infos = file_info(list(names), 520)
-    for ftitle, wiki in names.items():
-        info = infos.get(ftitle)
-        if not info or not info["thumb"]: continue
-        if info["thumb"].lower().endswith(".svg") or ".svg" in info["thumb"].lower(): continue
-        img = get(info["thumb"])
-        if not img: continue
+    for mo in m["models"]:
+        wiki = mo["wiki"]; name = slug(wiki) + ".jpg"
+        if os.path.exists(os.path.join(OUT, "models", name)):
+            continue
+        r = get("https://en.wikipedia.org/w/api.php", action="query", format="json", prop="pageimages",
+                piprop="thumbnail|name", pithumbsize=500, redirects=1, titles=wiki)
+        if not r:
+            LOG.append(f"{wiki}: api failed"); continue
+        pages = list(r.json().get("query", {}).get("pages", {}).values())
+        p = pages[0] if pages else {}
+        src = (p.get("thumbnail") or {}).get("source")
+        if not src or ".svg" in src.lower():
+            LOG.append(f"{wiki}: no free lead image"); continue
+        time.sleep(0.4)
+        img = get(src)
+        if not img:
+            LOG.append(f"{wiki}: download failed {src}"); continue
         try:
-            name = slug(wiki) + ".jpg"
-            save_jpeg(img.content, os.path.join(OUT, "models", name), 520)
-            credits["models/" + name] = {"file": ftitle, **{k: info[k] for k in ("page", "author", "license")}}
-            print("model", wiki, "->", name)
+            save_jpeg(img.content, os.path.join(OUT, "models", name), 500)
         except Exception as e:
-            print("skip", wiki, e)
-
-# ---------- 2. red Mazda6 GH candidates ----------
-found = set()
-for q in ["Mazda6 GH red", "Mazda 6 GH red sedan", "red Mazda6 2009", "red Mazda6 2008 sedan", "Mazda Atenza GH red",
-          "Mazda6 GH sedan", "Mazda 6 2010 red", "Mazda6 2nd generation red"]:
-    r = get("https://commons.wikimedia.org/w/api.php", action="query", format="json", list="search",
-            srnamespace=6, srlimit=50, srsearch=q)
-    if not r: continue
-    for h in r.json().get("query", {}).get("search", []):
-        t = h["title"]
-        if re.search(r"mazda.?6|atenza", t, re.I) and re.search(r"\.(jpe?g|png)$", t, re.I) \
-           and not re.search(r"GG|GJ|GL|interior|engine|badge|logo|dashboard|rear|wagon|estate|kombi|combi|hatch|sport.?wagon", t, re.I):
-            found.add(t)
-print("candidates:", len(found))
-scored = []
-found = sorted(found)
-for i in range(0, len(found), 25):
-    infos = file_info(found[i:i + 25], 900)
-    for t, info in infos.items():
-        img = get(info["thumb"]) if info.get("thumb") else None
-        if not img: continue
-        try:
-            im = Image.open(io.BytesIO(img.content)).convert("RGB")
-            if im.width < im.height: continue  # landscape only
-            scored.append((red_score(im), t, info, img.content))
-        except Exception:
-            pass
-scored.sort(key=lambda x: -x[0])
-for n, (score, t, info, data) in enumerate(scored[:8], 1):
-    name = f"candidates/red_{n}.jpg"
-    save_jpeg(data, os.path.join(OUT, name), 900)
-    credits[name] = {"file": t, "score": round(score, 3), **{k: info[k] for k in ("page", "author", "license")}}
-    print("candidate", n, round(score, 3), t)
+            LOG.append(f"{wiki}: bad image {e}"); continue
+        ftitle = "File:" + p.get("pageimage", "")
+        info = file_info([ftitle], 500).get(ftitle, {})
+        credits["models/" + name] = {"file": ftitle, "page": info.get("page", ""), "author": info.get("author", ""),
+                                     "license": info.get("license", "")}
+        LOG.append(f"{wiki}: ok")
+        time.sleep(0.4)
+os.makedirs(os.path.join(os.path.dirname(__file__), "out"), exist_ok=True)
+open(os.path.join(os.path.dirname(__file__), "out", "fetch_log.txt"), "w").write("\n".join(LOG))
+print("\n".join(LOG))
 
 json.dump(credits, open(os.path.join(OUT, "credits.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 print("models:", sum(1 for k in credits if k.startswith("models/")), "candidates:", sum(1 for k in credits if k.startswith("candidates/")))

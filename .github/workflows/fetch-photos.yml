@@ -3,7 +3,7 @@ name: Fetch real photos (Wikimedia Commons)
 on:
   push:
     branches: [ main ]
-    paths: [ 'scripts/fetch_photos.py', 'app/src/main/assets/encyclopedia.json' ]
+    paths: [ 'scripts/fetch_photos.py', 'scripts/cutout.py', 'app/src/main/assets/encyclopedia.json' ]
   workflow_dispatch:
 
 permissions:
@@ -17,12 +17,13 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: pip install requests pillow
+      - run: pip install requests pillow "rembg[cpu]"
       - run: python scripts/fetch_photos.py
+      - run: python scripts/cutout.py
       - name: Commit photos
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add app/src/main/assets/photos
+          git add app/src/main/assets/photos scripts/out
           git commit -m "Add real photos from Wikimedia Commons (offline)" || echo "no changes"
           git push

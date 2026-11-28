@@ -1,64 +1,20 @@
 {
- "models/honda_nsx.jpg": {
-  "file": "File:AcuraNSX-05-cropped.jpg",
-  "page": "https://commons.wikimedia.org/wiki/File:AcuraNSX-05-cropped.jpg",
-  "author": "Travis Rigel Lukas Hornung",
-  "license": "CC BY 2.0"
- },
- "candidates/red_1.jpg": {
-  "file": "File:Mazda 6 2.3 Sport 2009 (29305769142).jpg",
-  "score": 0.195,
-  "page": "https://commons.wikimedia.org/wiki/File:Mazda_6_2.3_Sport_2009_(29305769142).jpg",
-  "author": "RL GNZLZ from Chile",
-  "license": "CC BY-SA 2.0"
- },
- "candidates/red_2.jpg": {
+ "hero/hero_1.jpg": {
   "file": "File:Moscow, Mazda6 (GH) red, Aug 2026 01.jpg",
-  "score": 0.184,
   "page": "https://commons.wikimedia.org/wiki/File:Moscow,_Mazda6_(GH)_red,_Aug_2026_01.jpg",
   "author": "Retired electrician",
   "license": "CC0"
  },
- "candidates/red_3.jpg": {
-  "file": "File:Mazda6 2.5L 2008 (2).jpg",
-  "score": 0.184,
-  "page": "https://commons.wikimedia.org/wiki/File:Mazda6_2.5L_2008_(2).jpg",
-  "author": "Ethan Llamas",
-  "license": "CC BY-SA 4.0"
- },
- "candidates/red_4.jpg": {
+ "hero/hero_2.jpg": {
   "file": "File:Mazda6 2.5L 2008 (1).jpg",
-  "score": 0.159,
   "page": "https://commons.wikimedia.org/wiki/File:Mazda6_2.5L_2008_(1).jpg",
   "author": "Ethan Llamas",
   "license": "CC BY-SA 4.0"
  },
- "candidates/red_5.jpg": {
-  "file": "File:Moscow, BMW, Nissan Note, Mazda6 2022-06-04.jpg",
-  "score": 0.045,
-  "page": "https://commons.wikimedia.org/wiki/File:Moscow,_BMW,_Nissan_Note,_Mazda6_2022-06-04.jpg",
-  "author": "Retired electrician",
-  "license": "CC0"
- },
- "candidates/red_6.jpg": {
-  "file": "File:2010 Mazda6 (GH Series 2 MY10) Classic sedan (2010-04-13).jpg",
-  "score": 0.029,
-  "page": "https://commons.wikimedia.org/wiki/File:2010_Mazda6_(GH_Series_2_MY10)_Classic_sedan_(2010-04-13).jpg",
-  "author": "OSX",
-  "license": "Public domain"
- },
- "candidates/red_7.jpg": {
-  "file": "File:2008 Mazda6 (GH) Limited sedan (2008-10-10) 01.jpg",
-  "score": 0.026,
-  "page": "https://commons.wikimedia.org/wiki/File:2008_Mazda6_(GH)_Limited_sedan_(2008-10-10)_01.jpg",
-  "author": "OSX",
-  "license": "Public domain"
- },
- "candidates/red_8.jpg": {
-  "file": "File:MAZDA6 SEDAN (GH1) China (12).jpg",
-  "score": 0.013,
-  "page": "https://commons.wikimedia.org/wiki/File:MAZDA6_SEDAN_(GH1)_China_(12).jpg",
-  "author": "Dinkun Chen",
-  "license": "CC BY-SA 4.0"
+ "hero/hero_3.jpg": {
+  "file": "File:Mazda 6 2.3 Sport 2009 (29305769142).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Mazda_6_2.3_Sport_2009_(29305769142).jpg",
+  "author": "RL GNZLZ from Chile",
+  "license": "CC BY-SA 2.0"
  }
 }
