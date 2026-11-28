@@ -137,7 +137,7 @@ class SpeedArcView @JvmOverloads constructor(ctx: Context, attrs: AttributeSet? 
         }
         if (sourceText.isNotEmpty()) {
             small.textSize = r * 0.075f
-            canvas.drawText(sourceText, cx, cy + r * 0.62f, small)
+            canvas.drawText(sourceText, cx, cy - big.textSize * 0.62f - (if (rpm != null) small.textSize * 1.6f else 0f), small)
         }
     }
 }

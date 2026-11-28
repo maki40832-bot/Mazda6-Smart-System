@@ -178,7 +178,7 @@
                 <ImageView
                     android:id="@+id/img_hero"
                     android:layout_width="match_parent"
-                    android:layout_height="118dp"
+                    android:layout_height="96dp"
                     android:layout_gravity="bottom|center_horizontal"
                     android:adjustViewBounds="true"
                     android:contentDescription="@string/car_model"
