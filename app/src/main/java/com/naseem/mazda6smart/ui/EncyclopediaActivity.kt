@@ -76,10 +76,10 @@ class EncyclopediaActivity : BaseActivity() {
         header.text = makerName(m)
         val parts = mutableListOf(
             getString(R.string.enc_country, if (isArabic) m.countryAr else m.country),
-            getString(R.string.enc_founded, m.founded),
+            fmt(R.string.enc_founded, m.founded),
         )
         if (m.parent.isNotBlank()) parts += getString(R.string.enc_parent, m.parent)
-        parts += getString(R.string.enc_models_count, m.models.size)
+        parts += fmt(R.string.enc_models_count, m.models.size)
         info.text = parts.joinToString("  ·  ")
         models.adapter = ModelAdapter(m.models)
     }

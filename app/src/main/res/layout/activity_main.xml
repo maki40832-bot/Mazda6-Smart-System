@@ -111,12 +111,10 @@
                     android:gravity="center"
                     android:orientation="vertical"
                     android:padding="8dp">
-                    <TextClock
+                    <com.naseem.mazda6smart.ui.ClockTextView
                         android:id="@+id/clock"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:format12Hour="h:mm"
-                        android:format24Hour="HH:mm"
                         android:fontFamily="sans-serif-condensed"
                         android:shadowColor="#CCFF3B5C"
                         android:shadowRadius="14"

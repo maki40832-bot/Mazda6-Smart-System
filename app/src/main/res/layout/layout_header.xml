@@ -27,11 +27,9 @@
         android:textSize="24sp"
         android:textStyle="bold|italic" />
 
-    <TextClock
+    <com.naseem.mazda6smart.ui.ClockTextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:format12Hour="h:mm a"
-        android:format24Hour="HH:mm"
         android:textColor="@color/mz_text"
         android:textSize="24sp"
         android:textStyle="bold" />

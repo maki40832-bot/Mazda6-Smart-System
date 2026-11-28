@@ -119,17 +119,12 @@ jobs:
           disk-size: 16G
           heap-size: 256M
           profile: pixel_c
-          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none -timezone Asia/Muscat
           disable-animations: true
           script: |
             adb shell wm size 1024x600
             adb shell wm density 160
             adb emu geo fix 58.3829 23.5880
-            adb root || true
-            sleep 3
-            adb wait-for-device
-            adb shell "setprop persist.sys.timezone Asia/Muscat" || true
-            adb shell "service call alarm 3 s16 Asia/Muscat" || true
             ./gradlew --no-daemon :app:connectedDebugAndroidTest || (mkdir -p shots && adb pull /data/local/tmp/shots shots/ ; exit 1)
             mkdir -p shots && adb pull /data/local/tmp/shots shots/
 

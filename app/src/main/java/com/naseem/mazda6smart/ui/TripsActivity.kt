@@ -87,7 +87,7 @@ class TripsActivity : BaseActivity() {
         val db = Db.get(this)
         trips = db.trips()
         val t = db.totals()
-        totals.text = getString(R.string.trip_totals, t.count, Prefs.fmt(t.km), Labels.duration(t.durationMs), Prefs.fmt(t.fuel))
+        totals.text = fmt(R.string.trip_totals, t.count, Prefs.fmt(t.km), Labels.duration(t.durationMs), Prefs.fmt(t.fuel))
         val df = DateFormat.getMediumDateFormat(this)
         val tf = DateFormat.getTimeFormat(this)
         list.adapter = RowAdapter(this, trips.map { r ->
@@ -95,7 +95,7 @@ class TripsActivity : BaseActivity() {
             val title = "${Prefs.fmt(s.distanceKm)} km" + (if (s.durationMs > 0) "  ·  ${Labels.duration(s.durationMs)}" else "") +
                 (if (r.note.isNotBlank()) "  ·  ${r.note}" else "")
             val parts = mutableListOf("${df.format(Date(s.startMs))} ${tf.format(Date(s.startMs))}")
-            if (s.durationMs > 0) parts += getString(R.string.trip_avg_value, s.avgSpeedKmh.toInt(), s.maxSpeedKmh.toInt())
+            if (s.durationMs > 0) parts += fmt(R.string.trip_avg_value, s.avgSpeedKmh.toInt(), s.maxSpeedKmh.toInt())
             s.litersPer100Km?.let { parts += getString(R.string.trip_consumption, Prefs.fmt(it)) }
             parts += getString(if (r.source == "obd") R.string.trip_source_obd else R.string.trip_source_manual)
             Row(title, parts.joinToString("  ·  "))

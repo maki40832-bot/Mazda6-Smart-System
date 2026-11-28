@@ -90,6 +90,7 @@ class MainActivity : BaseActivity(), NotesHub.Listener, RadioHub.Listener {
         setContentView(R.layout.activity_main)
         media = MediaHelper(this)
 
+        findViewById<ClockTextView>(R.id.clock).big = true
         speedView = findViewById(R.id.speed_view)
         speedView.unitText = getString(R.string.unit_kmh)
         obdChip = findViewById(R.id.txt_obd_status)
@@ -226,7 +227,7 @@ class MainActivity : BaseActivity(), NotesHub.Listener, RadioHub.Listener {
         findViewById<TextView>(R.id.txt_prayer_place).setText(if (Prefs3.hasFix(this)) R.string.prayer_here else R.string.prayer_muscat)
         findViewById<TextView>(R.id.txt_prayer_next).text = Prayers.name(this, next.prayer)
         findViewById<TextView>(R.id.txt_prayer_time).text = Prayers.clock(next.atMinutes)
-        findViewById<TextView>(R.id.txt_prayer_left).text = getString(R.string.prayer_left, next.minutesLeft / 60, next.minutesLeft % 60)
+        findViewById<TextView>(R.id.txt_prayer_left).text = fmt(R.string.prayer_left, next.minutesLeft / 60, next.minutesLeft % 60)
         val rows = listOf(R.id.prow_0, R.id.prow_1, R.id.prow_2, R.id.prow_3, R.id.prow_4)
         val names = listOf(R.id.pname_0, R.id.pname_1, R.id.pname_2, R.id.pname_3, R.id.pname_4)
         val times = listOf(R.id.ptime_0, R.id.ptime_1, R.id.ptime_2, R.id.ptime_3, R.id.ptime_4)
@@ -253,13 +254,13 @@ class MainActivity : BaseActivity(), NotesHub.Listener, RadioHub.Listener {
         if (trip != null) {
             tripTitle.setText(R.string.trip_current_short)
             tripKm.text = getString(R.string.km_value, Prefs.fmt(trip.distanceKm))
-            tripTime.text = getString(R.string.min_value, trip.durationMs / 60_000)
+            tripTime.text = fmt(R.string.min_value, trip.durationMs / 60_000)
         } else {
             val start = Calendar.getInstance().apply { set(Calendar.HOUR_OF_DAY, 0); set(Calendar.MINUTE, 0); set(Calendar.SECOND, 0) }
             val (km, ms) = Db.get(this).drivenSince(start.timeInMillis)
             tripTitle.setText(R.string.trip_today)
             tripKm.text = getString(R.string.km_value, Prefs.fmt(km))
-            tripTime.text = getString(R.string.min_value, ms / 60_000)
+            tripTime.text = fmt(R.string.min_value, ms / 60_000)
         }
         val coolant = state[Pid.COOLANT_TEMP]
         val maf = state[Pid.MAF]
@@ -271,7 +272,7 @@ class MainActivity : BaseActivity(), NotesHub.Listener, RadioHub.Listener {
             coolant != null -> { extraLabel.setText(R.string.pid_coolant); extraValue.text = Prefs.formatTemp(this, coolant) }
             else -> {
                 extraLabel.setText(R.string.gps_label)
-                extraValue.text = if (state.gpsFix) getString(R.string.gps_sats, state.gpsSatellites ?: 0) else getString(R.string.gps_searching)
+                extraValue.text = if (state.gpsFix) fmt(R.string.gps_sats, state.gpsSatellites ?: 0) else getString(R.string.gps_searching)
             }
         }
         updateTicker(state)
@@ -280,7 +281,7 @@ class MainActivity : BaseActivity(), NotesHub.Listener, RadioHub.Listener {
 
     private fun updateTicker(state: VehicleState) {
         val parts = state.alerts.map { "⚠ " + AlertText.title(this, it.type) + (if (it.detail.isNotEmpty()) " (${it.detail})" else "") }.toMutableList()
-        if (maintenanceDue > 0) parts += "🔧 " + getString(R.string.alert_maintenance_count, maintenanceDue)
+        if (maintenanceDue > 0) parts += "🔧 " + fmt(R.string.alert_maintenance_count, maintenanceDue)
         latestNote?.takeIf { System.currentTimeMillis() - it.time < 30 * 60_000 }?.let {
             parts += "🔔 ${it.app}: " + listOf(it.title, it.text).filter { s -> s.isNotBlank() }.joinToString(" — ")
         }

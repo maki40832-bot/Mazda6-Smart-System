@@ -90,7 +90,7 @@ class RadioActivity : BaseActivity(), RadioHub.Listener {
                     Toast.makeText(this, R.string.radio_offline, Toast.LENGTH_SHORT).show()
                 } else {
                     found = list
-                    resultsTitle.text = getString(R.string.radio_found, list.size)
+                    resultsTitle.text = fmt(R.string.radio_found, list.size)
                     renderResults()
                 }
             }

@@ -79,7 +79,7 @@ class DiagnosticsActivity : BaseActivity() {
             listOfNotNull(v, info?.manufacturer, info?.modelYear?.toString()).joinToString(" · ")
         }
         mil.text = when (state.milOn) {
-            true -> getString(R.string.diag_mil_on, state.dtcCount ?: 0)
+            true -> fmt(R.string.diag_mil_on, state.dtcCount ?: 0)
             false -> getString(R.string.diag_mil_off)
             null -> getString(R.string.no_value)
         }

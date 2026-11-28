@@ -113,6 +113,6 @@ class MediaActivity : BaseActivity() {
         val (v, max) = media.volume()
         volume.max = max
         volume.progress = v
-        volumeText.text = getString(R.string.music_volume, v, max)
+        volumeText.text = fmt(R.string.music_volume, v, max)
     }
 }

@@ -182,7 +182,7 @@ class FuelActivity : BaseActivity() {
         val df = DateFormat.getMediumDateFormat(this)
         list.adapter = RowAdapter(this, if (rows.isEmpty()) listOf(Row(getString(R.string.fuel_empty), "")) else rows.map { (_, r) ->
             Row("${Prefs.fmt(r.liters)} L" + (r.cost?.let { " · ${Prefs.fmt(it, 3)} OMR" } ?: "") + if (r.fullTank) "  ⛽" else "",
-                "${df.format(Date(r.timeMs))} · ${getString(R.string.odometer_value, r.odometerKm)}")
+                "${df.format(Date(r.timeMs))} · ${fmt(R.string.odometer_value, r.odometerKm)}")
         })
     }
 

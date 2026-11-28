@@ -93,13 +93,13 @@ class MaintenanceActivity : BaseActivity() {
 
     private fun refresh() {
         val odo = MaintenanceScreen.currentOdometer(this)
-        odoText.text = odo?.let { getString(R.string.odometer_value, it) } ?: getString(R.string.no_value)
+        odoText.text = odo?.let { fmt(R.string.odometer_value, it) } ?: getString(R.string.no_value)
         val records = Db.get(this).services().map { it.record }
         plan = MaintenancePlanner.plan(records, odo, System.currentTimeMillis(), MaintenanceScreen.intervals(this))
         list.adapter = RowAdapter(this, plan.map { s ->
             val parts = mutableListOf(Labels.due(this, s.level))
-            s.remainingKm?.let { parts += getString(if (it >= 0) R.string.remaining_km else R.string.over_km, kotlin.math.abs(it)) }
-            s.remainingDays?.let { parts += getString(if (it >= 0) R.string.remaining_days else R.string.over_days, kotlin.math.abs(it)) }
+            s.remainingKm?.let { parts += fmt(if (it >= 0) R.string.remaining_km else R.string.over_km, kotlin.math.abs(it)) }
+            s.remainingDays?.let { parts += fmt(if (it >= 0) R.string.remaining_days else R.string.over_days, kotlin.math.abs(it)) }
             Row(Labels.maintenance(this, s.type), parts.joinToString("  ·  "), Labels.dueColor(s.level))
         })
     }
@@ -111,7 +111,7 @@ class MaintenanceActivity : BaseActivity() {
         box.addSection(getString(R.string.service_history))
         if (rows.isEmpty()) box.addNote(getString(R.string.service_none))
         rows.take(8).forEach { r ->
-            box.addNote("• ${df.format(Date(r.record.dateMs))}  ·  ${getString(R.string.odometer_value, r.record.odometerKm)}" +
+            box.addNote("• ${df.format(Date(r.record.dateMs))}  ·  ${fmt(R.string.odometer_value, r.record.odometerKm)}" +
                 (r.record.cost?.let { "  ·  ${Prefs.fmt(it, 3)}" } ?: "") + (if (r.record.note.isNotBlank()) "  ·  ${r.record.note}" else ""), R.color.mz_text, 16f)
         }
         box.addSection(getString(R.string.service_interval))
