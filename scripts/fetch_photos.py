@@ -103,5 +103,34 @@ os.makedirs(os.path.join(os.path.dirname(__file__), "out"), exist_ok=True)
 open(os.path.join(os.path.dirname(__file__), "out", "fetch_log.txt"), "w").write("\n".join(LOG))
 print("\n".join(LOG))
 
+# ---------- 3. background road photos (candidates; one is picked by hand) ----------
+if not os.path.isdir(os.path.join(OUT, "bg")):
+    os.makedirs(os.path.join(OUT, "bg_candidates"), exist_ok=True)
+    seen = []
+    for q in ["Wadi Rum road", "desert road sunset", "Oman road mountains", "desert highway dusk",
+              "road through desert evening", "Jebel Akhdar road"]:
+        r = get("https://commons.wikimedia.org/w/api.php", action="query", format="json", list="search",
+                srnamespace=6, srlimit=20, srsearch=q)
+        if not r: continue
+        for h in r.json().get("query", {}).get("search", []):
+            if h["title"] not in seen and re.search(r"\.jpe?g$", h["title"], re.I): seen.append(h["title"])
+    n = 0
+    for i in range(0, len(seen), 25):
+        infos = file_info(seen[i:i + 25], 1280)
+        for t, info in infos.items():
+            if n >= 16 or not info.get("thumb"): continue
+            img = get(info["thumb"])
+            if not img: continue
+            try:
+                im = Image.open(io.BytesIO(img.content)).convert("RGB")
+                if im.width < im.height * 1.3: continue
+                n += 1
+                name = f"bg_candidates/bg_{n}.jpg"
+                save_jpeg(img.content, os.path.join(OUT, name), 1280)
+                credits[name] = {"file": t, **{k: info[k] for k in ("page", "author", "license")}}
+            except Exception:
+                pass
+            time.sleep(0.3)
+
 json.dump(credits, open(os.path.join(OUT, "credits.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 print("models:", sum(1 for k in credits if k.startswith("models/")), "candidates:", sum(1 for k in credits if k.startswith("candidates/")))

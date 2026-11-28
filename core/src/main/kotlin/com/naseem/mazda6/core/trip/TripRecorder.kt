@@ -5,6 +5,8 @@ data class TripSample(
     val speedKmh: Double?,
     val rpm: Double?,
     val mafGs: Double?,
+    /** Override for sources without RPM (GPS): true while the car is moving. null = derive from RPM. */
+    val engineOn: Boolean? = null,
 )
 
 data class TripSummary(
@@ -50,7 +52,7 @@ class TripRecorder(
 
     /** Feeds one sample; returns a finished trip when one ends. */
     fun feed(s: TripSample): TripSummary? {
-        val engineOn = (s.rpm ?: 0.0) > 300
+        val engineOn = s.engineOn ?: ((s.rpm ?: 0.0) > 300)
         var finished: TripSummary? = null
 
         // Engine has been off (or no data) long enough → the previous trip is over.
