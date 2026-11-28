@@ -55,7 +55,7 @@ class ScreenshotTest {
         shell("mkdir -p /data/local/tmp/shots")
         for (lang in listOf("ar", "en")) {
             Prefs.setLanguage(ctx, lang)
-            inst.runOnMainSync { AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags(lang)) }
+            inst.runOnMainSync { com.naseem.mazda6smart.App.applyLanguage(lang) }
             shot("${lang}_01_home", MainActivity::class.java, 5000)
             if (lang == "en") continue
             shot("${lang}_02_car_menu", CarMenuActivity::class.java)

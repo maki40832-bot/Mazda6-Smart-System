@@ -65,7 +65,7 @@ class DeviceCompatibilityTest {
         Prefs.setLanguage(ctx, lang)
         Prefs.setAutoConnect(ctx, false)
         InstrumentationRegistry.getInstrumentation().runOnMainSync {
-            AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags(lang))
+            com.naseem.mazda6smart.App.applyLanguage(lang)
         }
     }
 

@@ -27,6 +27,7 @@ import java.util.Date
 
 /** Full-screen driving view (HUD). Optional mirror mode for reflecting on the windshield at night. */
 class HudActivity : BaseActivity() {
+    override val usesBackdrop = false
     override val observesVehicle = true
     private lateinit var root: FrameLayout
     private lateinit var speed: TextView

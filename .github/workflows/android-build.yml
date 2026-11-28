@@ -125,6 +125,8 @@ jobs:
             adb shell wm size 1024x600
             adb shell wm density 160
             adb emu geo fix 58.3829 23.5880
+            adb shell setprop persist.sys.timezone Asia/Muscat
+            adb shell service call alarm 3 s16 Asia/Muscat
             ./gradlew --no-daemon :app:connectedDebugAndroidTest || (mkdir -p shots && adb pull /data/local/tmp/shots shots/ ; exit 1)
             mkdir -p shots && adb pull /data/local/tmp/shots shots/
 

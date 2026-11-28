@@ -15,6 +15,14 @@ abstract class BaseActivity : AppCompatActivity(), VehicleHub.Listener {
 
     protected open val observesVehicle: Boolean = false
 
+    /** Photo backdrop behind the glass panels (the home screen draws its own). */
+    protected open val usesBackdrop: Boolean = true
+
+    override fun onPostCreate(savedInstanceState: android.os.Bundle?) {
+        super.onPostCreate(savedInstanceState)
+        if (usesBackdrop) window.setBackgroundDrawable(BackdropDrawable.create(this))
+    }
+
     protected fun setupHeader(@StringRes title: Int) {
         findViewById<TextView>(R.id.txt_header_title)?.setText(title)
         findViewById<View>(R.id.btn_back)?.setOnClickListener { finish() }

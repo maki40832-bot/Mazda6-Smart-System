@@ -49,6 +49,7 @@ import java.util.Locale
 
 /** Home screen: clock, trip summary, speedometer over the red Mazda 6, prayer times, media bar and dock. */
 class MainActivity : BaseActivity(), NotesHub.Listener, RadioHub.Listener {
+    override val usesBackdrop = false
 
     override val observesVehicle = true
 

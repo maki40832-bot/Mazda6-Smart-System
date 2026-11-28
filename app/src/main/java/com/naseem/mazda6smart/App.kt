@@ -28,9 +28,9 @@ class App : Application() {
         const val CHANNEL_SERVICE = "vehicle_service"
         const val CHANNEL_ALERTS = "vehicle_alerts"
 
-        /** Switches the UI language (ar / en). Open activities are recreated automatically. */
+        /** Switches the UI language (ar / en). Arabic uses Western digits (0-9) like the car's own launcher. */
         fun applyLanguage(lang: String) {
-            AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags(lang))
+            AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags(if (lang == "ar") "ar-u-nu-latn" else lang))
         }
     }
 }
