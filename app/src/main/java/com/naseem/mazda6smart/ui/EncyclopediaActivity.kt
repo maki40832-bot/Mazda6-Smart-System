@@ -101,7 +101,7 @@ class EncyclopediaActivity : BaseActivity() {
             } catch (e: Exception) { null }
             img.tag = m.wiki
             if (local != null) {
-                cache[asset] = local
+                cache.put(asset, local)
                 img.setImageBitmap(local)
             } else {
                 // not bundled → try Wikipedia online
