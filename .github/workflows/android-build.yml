@@ -24,6 +24,21 @@ jobs:
       - name: Core unit tests (OBD parser, safety policy, analyzers)
         run: ./gradlew --no-daemon :core:test
 
+      - name: Compile
+        shell: bash
+        run: |
+          set -o pipefail
+          ./gradlew --no-daemon :app:compileDebugKotlin :app:compileDebugAndroidTestKotlin 2>&1 | tee build.log
+
+      - name: Show compile errors as annotations
+        if: failure()
+        shell: bash
+        run: |
+          grep -E "^e: |error:|ERROR:|AAPT" build.log | head -40 | while IFS= read -r line; do
+            msg=$(echo "$line" | sed 's/%/%25/g' | cut -c1-900)
+            echo "::error::$msg"
+          done
+
       - name: Lint (fails on any API newer than Android 8.1 used without a guard)
         run: ./gradlew --no-daemon :app:lintDebug
 
