@@ -16,5 +16,797 @@
   "page": "https://commons.wikimedia.org/wiki/File:Mazda_6_2.3_Sport_2009_(29305769142).jpg",
   "author": "RL GNZLZ from Chile",
   "license": "CC BY-SA 2.0"
+ },
+ "models/mazda6.jpg": {
+  "file": "File:2018_Mazda6_Sport_NAV+_Diesel_2.2_Front.jpg",
+  "page": "",
+  "author": "",
+  "license": ""
+ },
+ "models/mazda3.jpg": {
+  "file": "File:Mazda3_SKYACTIV-G.jpg",
+  "page": "",
+  "author": "",
+  "license": ""
+ },
+ "models/mazda_cx_5.jpg": {
+  "file": "File:2024_Mazda_CX-5_2.5_S_Select_in_Platinum_Quartz_Metallic,_front_right.jpg",
+  "page": "",
+  "author": "",
+  "license": ""
+ },
+ "models/mazda_mx_5.jpg": {
+  "file": "File:Mazda_Roadster_(MX-5)_by_Negawa_Bridge_(cropped).jpg",
+  "page": "",
+  "author": "",
+  "license": ""
+ },
+ "models/mazda_cx_9.jpg": {
+  "file": "File:Mazda_CX-9_(TC)_1X7A0316.jpg",
+  "page": "",
+  "author": "",
+  "license": ""
+ },
+ "models/mazda_rx_7.jpg": {
+  "file": "File:1994_Mazda_RX-7_R2_in_Vintage_Red,_front_left_(Lime_Rock).jpg",
+  "page": "",
+  "author": "",
+  "license": ""
+ },
+ "models/toyota_camry.jpg": {
+  "file": "File:2018_Toyota_Camry_(ASV70R)_Ascent_sedan_(2018-08-27)_01.jpg",
+  "page": "",
+  "author": "",
+  "license": ""
+ },
+ "models/toyota_corolla.jpg": {
+  "file": "File:Toyota_Corolla_Hybrid_(E210)_IMG_4338.jpg",
+  "page": "",
+  "author": "",
+  "license": ""
+ },
+ "models/toyota_land_cruiser.jpg": {
+  "file": "File:2021_Toyota_Land_Cruiser_300_3.4_ZX_(Colombia)_front_view_04.png",
+  "page": "",
+  "author": "",
+  "license": ""
+ },
+ "models/toyota_land_cruiser_prado.jpg": {
+  "file": "File:2024_Toyota_Land_Cruiser_250_VX_in_Platinum_White_Pearl_Mica,_front_left.jpg",
+  "page": "",
+  "author": "",
+  "license": ""
+ },
+ "models/toyota_hilux.jpg": {
+  "file": "File:2016_Toyota_HiLux_Invincible_D-4D_4WD_2.4_Front.jpg",
+  "page": "",
+  "author": "",
+  "license": ""
+ },
+ "models/toyota_rav4.jpg": {
+  "file": "File:2024_Toyota_RAV4_Prime_XSE_Premium_in_Silver_Sky_with_Midnight_Black_roof,_front_left.jpg",
+  "page": "",
+  "author": "",
+  "license": ""
+ },
+ "models/nissan_patrol.jpg": {
+  "file": "File:2016_Nissan_Patrol_(Y62)_Ti-L_wagon_(2018-09-17)_01.jpg",
+  "page": "",
+  "author": "",
+  "license": ""
+ },
+ "models/nissan_altima.jpg": {
+  "file": "File:2024_Nissan_Altima_SR,_front_left,_05-05-2025.jpg",
+  "page": "",
+  "author": "",
+  "license": ""
+ },
+ "models/nissan_sunny.jpg": {
+  "file": "File:NISSAN_Sunny_B13.jpg",
+  "page": "",
+  "author": "",
+  "license": ""
+ },
+ "models/nissan_x_trail.jpg": {
+  "file": "File:Nissan_X-Trail_(T33)_1X7A7179.jpg",
+  "page": "",
+  "author": "",
+  "license": ""
+ },
+ "models/nissan_gt_r.jpg": {
+  "file": "File:2009-2010_Nissan_GT-R_(R35)_coupe_01.jpg",
+  "page": "",
+  "author": "",
+  "license": ""
+ },
+ "models/honda_civic.jpg": {
+  "file": "File:Honda_Civic_e-HEV_Sport_(XI)_–_f_30062024.jpg",
+  "page": "",
+  "author": "",
+  "license": ""
+ },
+ "models/honda_accord.jpg": {
+  "file": "File:2023_Honda_Accord_LX,_front_left,_07-13-2023.jpg",
+  "page": "",
+  "author": "",
+  "license": ""
+ },
+ "models/honda_cr_v.jpg": {
+  "file": "File:Honda_CR-V_e-HEV_Elegance_AWD_(VI)_–_f_14072024.jpg",
+  "page": "",
+  "author": "",
+  "license": ""
+ },
+ "models/honda_nsx.jpg": {
+  "file": "File:AcuraNSX-05-cropped.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:AcuraNSX-05-cropped.jpg",
+  "author": "Travis Rigel Lukas Hornung",
+  "license": "CC BY 2.0"
+ },
+ "models/mitsubishi_pajero.jpg": {
+  "file": "File:Mitsubishi_V98_Pajero_Long_Body_Super_Exceed_3200_DI-D.JPG",
+  "page": "",
+  "author": "",
+  "license": ""
+ },
+ "models/mitsubishi_lancer.jpg": {
+  "file": "File:2012_Mitsubishi_Lancer_SE_sedan_--_02-04-2012_2.jpg",
+  "page": "",
+  "author": "",
+  "license": ""
+ },
+ "models/mitsubishi_outlander.jpg": {
+  "file": "File:2022_Mitsubishi_Outlander_SE_Launch_Edition_(United_States)_front_view_04.png",
+  "page": "",
+  "author": "",
+  "license": ""
+ },
+ "models/subaru_impreza.jpg": {
+  "file": "File:2024_Subaru_Impreza_Base,_front_right,_03-02-2024.jpg",
+  "page": "",
+  "author": "",
+  "license": ""
+ },
+ "models/subaru_forester.jpg": {
+  "file": "File:Subaru_Forester_(SL)_e-BOXER_DSC_8811.jpg",
+  "page": "",
+  "author": "",
+  "license": ""
+ },
+ "models/subaru_outback.jpg": {
+  "file": "File:2026_Subaru_Outback_Wilderness,_front_left,_05-24-2026.jpg",
+  "page": "",
+  "author": "",
+  "license": ""
+ },
+ "models/suzuki_swift.jpg": {
+  "file": "File:Suzuki_Swift_(2024)_hybrid_DSC_6076.jpg",
+  "page": "",
+  "author": "",
+  "license": ""
+ },
+ "models/suzuki_jimny.jpg": {
+  "file": "File:2019_Suzuki_Jimny_SZ5_4X4_Automatic_1.5.jpg",
+  "page": "",
+  "author": "",
+  "license": ""
+ },
+ "models/suzuki_vitara.jpg": {
+  "file": "File:2018_Suzuki_Vitara_(LY)_S_Turbo_wagon_(2018-11-02)_01.jpg",
+  "page": "",
+  "author": "",
+  "license": ""
+ },
+ "models/isuzu_d_max.jpg": {
+  "file": "File:Isuzu_D-Max_(third_generation)_autoMOBIL_Tübingen_2025_DSC_2758.jpg",
+  "page": "",
+  "author": "",
+  "license": ""
+ },
+ "models/isuzu_mu_x.jpg": {
+  "file": "File:Isuzu_MU-X_LS-M_(II,_Facelift)_–_f_02012026.jpg",
+  "page": "",
+  "author": "",
+  "license": ""
+ },
+ "models/lexus_ls.jpg": {
+  "file": "File:2019_Lexus_LS_500_AWD_beige,_front_Hagerty_6.1.19.jpg",
+  "page": "",
+  "author": "",
+  "license": ""
+ },
+ "models/lexus_es.jpg": {
+  "file": "File:Lexus_ES_350_(GSZ10)_IMG_4332.jpg",
+  "page": "",
+  "author": "",
+  "license": ""
+ },
+ "models/lexus_lx.jpg": {
+  "file": "File:2018_Lexus_LX_570_(facelift),_front_3.24.23.jpg",
+  "page": "",
+  "author": "",
+  "license": ""
+ },
+ "models/lexus_rx.jpg": {
+  "file": "File:Lexus_RX_500h_F_SPORT+_(V)_–_f_14072024.jpg",
+  "page": "",
+  "author": "",
+  "license": ""
+ },
+ "models/infiniti_qx80.jpg": {
+  "file": "File:2019_Infiniti_QX80_Limited_in_Moonstone_White,_front_left.jpg",
+  "page": "",
+  "author": "",
+  "license": ""
+ },
+ "models/infiniti_q50.jpg": {
+  "file": "File:Infiniti_Q50_S_HYBRID_(V37)_–_Frontansicht,_14._Juni_2014,_Düsseldorf.jpg",
+  "page": "",
+  "author": "",
+  "license": ""
+ },
+ "models/hyundai_elantra.jpg": {
+  "file": "File:2023_Hyundai_Elantra_Limited_in_Silver,_front_left,_04-04-2026.jpg",
+  "page": "",
+  "author": "",
+  "license": ""
+ },
+ "models/hyundai_sonata.jpg": {
+  "file": "File:2024_Hyundai_Sonata_SEL,_front_right.jpg",
+  "page": "",
+  "author": "",
+  "license": ""
+ },
+ "models/hyundai_accent.jpg": {
+  "file": "File:2019_Hyundai_Accent_1.6L,_front_10.8.19.jpg",
+  "page": "",
+  "author": "",
+  "license": ""
+ },
+ "models/hyundai_tucson.jpg": {
+  "file": "File:Hyundai_Tucson_1.6_T-GDI_PHEV_Prime_(IV)_–_f_05072025.jpg",
+  "page": "",
+  "author": "",
+  "license": ""
+ },
+ "models/hyundai_santa_fe.jpg": {
+  "file": "File:2024_Hyundai_Santa_Fe_Luxury_AWD_in_Hampton_Grey,_front_left,_2024-06-30.jpg",
+  "page": "",
+  "author": "",
+  "license": ""
+ },
+ "models/kia_sportage.jpg": {
+  "file": "File:2025_Kia_Sportage_S_front_only.jpg",
+  "page": "",
+  "author": "",
+  "license": ""
+ },
+ "models/kia_sorento.jpg": {
+  "file": "File:2024_Kia_Sorento_X-Line_SX_Prestige_(facelift),_front_12.20.24.jpg",
+  "page": "",
+  "author": "",
+  "license": ""
+ },
+ "models/kia_forte.jpg": {
+  "file": "File:Kia_K3_BD_FL_Snow_White_Pearl_(13)_(cropped).jpg",
+  "page": "",
+  "author": "",
+  "license": ""
+ },
+ "models/kia_k5.jpg": {
+  "file": "File:2022_Kia_K5_GT-Line_in_Pacific_Blue,_Front_Left,_09-05-2022.jpg",
+  "page": "",
+  "author": "",
+  "license": ""
+ },
+ "models/kia_rio.jpg": {
+  "file": "File:2021_Kia_Rio_3_MHEV_facelift_1.0.jpg",
+  "page": "",
+  "author": "",
+  "license": ""
+ },
+ "models/genesis_g80.jpg": {
+  "file": "File:Genesis_G80_IAA_2021_1X7A0229.jpg",
+  "page": "",
+  "author": "",
+  "license": ""
+ },
+ "models/genesis_gv80.jpg": {
+  "file": "File:2021_Genesis_GV80_3.5T_Advanced,_front_left,_09-09-2023.jpg",
+  "page": "",
+  "author": "",
+  "license": ""
+ },
+ "models/bmw_3_series.jpg": {
+  "file": "File:BMW_G20_(2022)_IMG_7316_(2).jpg",
+  "page": "",
+  "author": "",
+  "license": ""
+ },
+ "models/bmw_5_series.jpg": {
+  "file": "File:BMW_G60_520i_1X7A2443.jpg",
+  "page": "",
+  "author": "",
+  "license": ""
+ },
+ "models/bmw_7_series.jpg": {
+  "file": "File:BMW_730d_(G11,_Facelift)_–_f_16012021.jpg",
+  "page": "",
+  "author": "",
+  "license": ""
+ },
+ "models/bmw_x5.jpg": {
+  "file": "File:2019_BMW_X5_M50d_Automatic_3.0.jpg",
+  "page": "",
+  "author": "",
+  "license": ""
+ },
+ "models/mercedes_benz_c_class.jpg": {
+  "file": "File:Mercedes-Benz_W206_IMG_6380.jpg",
+  "page": "",
+  "author": "",
+  "license": ""
+ },
+ "models/mercedes_benz_e_class.jpg": {
+  "file": "File:Mercedes-Benz_W214_1X7A1841.jpg",
+  "page": "",
+  "author": "",
+  "license": ""
+ },
+ "models/mercedes_benz_s_class.jpg": {
+  "file": "File:2026_Mercedes-Benz_V223_IMG_7632.jpg",
+  "page": "",
+  "author": "",
+  "license": ""
+ },
+ "models/mercedes_benz_g_class.jpg": {
+  "file": "File:Mercedes-Benz_W463_G_350_BlueTEC_01_(cropped).jpg",
+  "page": "",
+  "author": "",
+  "license": ""
+ },
+ "models/audi_a4.jpg": {
+  "file": "File:Audi_A4_B9_sedans_(FL)_1X7A2441.jpg",
+  "page": "",
+  "author": "",
+  "license": ""
+ },
+ "models/audi_a6.jpg": {
+  "file": "File:Audi_A6_C9_IAA_2025_DSC_1920.jpg",
+  "page": "",
+  "author": "",
+  "license": ""
+ },
+ "models/audi_q7.jpg": {
+  "file": "File:Audi_Q7_4M_FL2_3.0_V6_MHEV_quattro_Satellite_Silver_Metallic_01_(cropped).jpg",
+  "page": "",
+  "author": "",
+  "license": ""
+ },
+ "models/audi_r8.jpg": {
+  "file": "File:2018_Audi_R8_Coupe_V10_plus_Front.jpg",
+  "page": "",
+  "author": "",
+  "license": ""
+ },
+ "models/volkswagen_golf.jpg": {
+  "file": "File:2020_Volkswagen_Golf_Style_1.5_Front.jpg",
+  "page": "",
+  "author": "",
+  "license": ""
+ },
+ "models/volkswagen_passat.jpg": {
+  "file": "File:VW_Passat_Variant_Elegance_(B9)_–_f_18052025.jpg",
+  "page": "",
+  "author": "",
+  "license": ""
+ },
+ "models/volkswagen_beetle.jpg": {
+  "file": "File:VW_Käfer_Baujahr_1966.jpg",
+  "page": "",
+  "author": "",
+  "license": ""
+ },
+ "models/volkswagen_tiguan.jpg": {
+  "file": "File:Volkswagen_Tiguan_III_IMG_8823_(cropped).jpg",
+  "page": "",
+  "author": "",
+  "license": ""
+ },
+ "models/volkswagen_touareg.jpg": {
+  "file": "File:Volkswagen_Touareg_(2023)_IMG_2080.jpg",
+  "page": "",
+  "author": "",
+  "license": ""
+ },
+ "models/porsche_911.jpg": {
+  "file": "File:Porsche_911_No_1000000,_70_Years_Porsche_Sports_Car,_Berlin_(1X7A3888).jpg",
+  "page": "",
+  "author": "",
+  "license": ""
+ },
+ "models/porsche_cayenne.jpg": {
+  "file": "File:Porsche_Cayenne_(III,_Facelift)_–_f_01012025.jpg",
+  "page": "",
+  "author": "",
+  "license": ""
+ },
+ "models/porsche_panamera.jpg": {
+  "file": "File:Porsche_972_Turbo_E-Hybrid_IMG_0445.jpg",
+  "page": "",
+  "author": "",
+  "license": ""
+ },
+ "models/ford_mustang.jpg": {
+  "file": "File:Ford_Mustang_VII_GT_Rutesheimer_Autoschau_2025_DSC_9234.jpg",
+  "page": "",
+  "author": "",
+  "license": ""
+ },
+ "models/ford_f_series.jpg": {
+  "file": "File:2018_Ford_F-150_XLT_Crew_Cab,_front_11.10.19.jpg",
+  "page": "",
+  "author": "",
+  "license": ""
+ },
+ "models/ford_explorer.jpg": {
+  "file": "File:Ford_Explorer_(sixth_generation)_IMG_6063.jpg",
+  "page": "",
+  "author": "",
+  "license": ""
+ },
+ "models/ford_expedition.jpg": {
+  "file": "File:2022_Ford_Expedition_Platinum_unmarked_unit,_front_4.14.23.jpg",
+  "page": "",
+  "author": "",
+  "license": ""
+ },
+ "models/ford_model_t.jpg": {
+  "file": "File:1925_Ford_Model_T_touring.jpg",
+  "page": "",
+  "author": "",
+  "license": ""
+ },
+ "models/chevrolet_tahoe.jpg": {
+  "file": "File:2022_Chevrolet_Tahoe_RST,_front_3.7.22.jpg",
+  "page": "",
+  "author": "",
+  "license": ""
+ },
+ "models/chevrolet_silverado.jpg": {
+  "file": "File:2022_Chevrolet_Silverado_2500HD_High_Country,_Front_Left,_11-21-2021.jpg",
+  "page": "",
+  "author": "",
+  "license": ""
+ },
+ "models/chevrolet_camaro.jpg": {
+  "file": "File:2019_Chevrolet_Camaro_2SS_6.2L_front_3.16.19.jpg",
+  "page": "",
+  "author": "",
+  "license": ""
+ },
+ "models/chevrolet_corvette.jpg": {
+  "file": "File:2021_Chevrolet_Corvette_C8.jpg",
+  "page": "",
+  "author": "",
+  "license": ""
+ },
+ "models/chevrolet_malibu.jpg": {
+  "file": "File:Chevrolet_Malibu_LT_(IX,_Facelift)_–_f_02112024.jpg",
+  "page": "",
+  "author": "",
+  "license": ""
+ },
+ "models/gmc_yukon.jpg": {
+  "file": "File:2022_Chevrolet_Tahoe_RST,_front_3.7.22.jpg",
+  "page": "",
+  "author": "",
+  "license": ""
+ },
+ "models/gmc_acadia.jpg": {
+  "file": "File:2024_GMC_Acadia_Denali_front_view.jpg",
+  "page": "",
+  "author": "",
+  "license": ""
+ },
+ "models/cadillac_escalade.jpg": {
+  "file": "File:2026_Cadillac_Escalade_ESV.jpg",
+  "page": "",
+  "author": "",
+  "license": ""
+ },
+ "models/cadillac_cts.jpg": {
+  "file": "File:2nd_Cadillac_CTS_.jpg",
+  "page": "",
+  "author": "",
+  "license": ""
+ },
+ "models/dodge_charger.jpg": {
+  "file": "File:1969_Dodge_Charger_R-T,_front_right_(2022_Ellwood_City_Fall_Fest_&_Car_Cruise).jpg",
+  "page": "",
+  "author": "",
+  "license": ""
+ },
+ "models/dodge_challenger.jpg": {
+  "file": "File:Dodge_Challenger_SRT8_(2015)_Hirschaid-20220709-RM-120221_(cropped).jpg",
+  "page": "",
+  "author": "",
+  "license": ""
+ },
+ "models/dodge_durango.jpg": {
+  "file": "File:2021_Dodge_Durango_GT_(facelift),_front_6.21.22.jpg",
+  "page": "",
+  "author": "",
+  "license": ""
+ },
+ "models/jeep_wrangler.jpg": {
+  "file": "File:2018_Jeep_Wrangler_Sahara_Unlimited_Multijet_2.1_Front.jpg",
+  "page": "",
+  "author": "",
+  "license": ""
+ },
+ "models/jeep_grand_cherokee.jpg": {
+  "file": "File:2022_Jeep_Grand_Cherokee_Summit_Reserve_4x4_in_Bright_White,_Front_Left,_01-16-2022.jpg",
+  "page": "",
+  "author": "",
+  "license": ""
+ },
+ "models/jeep_cherokee.jpg": {
+  "file": "File:26_Jeep_Cherokee_Limited_AZIAS.jpg",
+  "page": "",
+  "author": "",
+  "license": ""
+ },
+ "models/tesla_model_s.jpg": {
+  "file": "File:Tesla_Model_S_(Facelift_ab_04-2016)_(cropped).jpg",
+  "page": "",
+  "author": "",
+  "license": ""
+ },
+ "models/tesla_model_3.jpg": {
+  "file": "File:Tesla_Model_3_(2023)_Autofrühling_Ulm_IMG_9282.jpg",
+  "page": "",
+  "author": "",
+  "license": ""
+ },
+ "models/tesla_model_y.jpg": {
+  "file": "File:Tesla_Model_Y_Premium_(Facelift)_–_f_05052026.jpg",
+  "page": "",
+  "author": "",
+  "license": ""
+ },
+ "models/range_rover.jpg": {
+  "file": "File:2022_Land_Rover_Range_Rover_SE_P440e_AWD_Automatic_3.0_Front.jpg",
+  "page": "",
+  "author": "",
+  "license": ""
+ },
+ "models/land_rover_defender.jpg": {
+  "file": "File:2015_Land_Rover_Defender_(L316_MY15)_90_3-door_wagon_(2015-10-24)_01.jpg",
+  "page": "",
+  "author": "",
+  "license": ""
+ },
+ "models/land_rover_discovery.jpg": {
+  "file": "File:2018_Land_Rover_Discovery_Luxury_HSE_TD6_3.0_Front.jpg",
+  "page": "",
+  "author": "",
+  "license": ""
+ },
+ "models/jaguar_e_type.jpg": {
+  "file": "File:Jaguar_E-Type_Series_1_3.8_Litre_1961.jpg",
+  "page": "",
+  "author": "",
+  "license": ""
+ },
+ "models/jaguar_xj.jpg": {
+  "file": "File:Jaguar_XJ_vs._Jetman_-_World-First_Desert_Drag_Race_(22928441043)_(cropped).jpg",
+  "page": "",
+  "author": "",
+  "license": ""
+ },
+ "models/jaguar_f_type.jpg": {
+  "file": "File:2017_Jaguar_F-Type_V6_R-Dynamic_Automatic_3.0_Front.jpg",
+  "page": "",
+  "author": "",
+  "license": ""
+ },
+ "models/rolls_royce_phantom.jpg": {
+  "file": "File:2019_Rolls-Royce_Phantom_V12_Automatic_6.75.jpg",
+  "page": "",
+  "author": "",
+  "license": ""
+ },
+ "models/rolls_royce_ghost.jpg": {
+  "file": "File:2022_Rolls-Royce_Ghost_Black_Badge_in_Arctic_White,_front_left.jpg",
+  "page": "",
+  "author": "",
+  "license": ""
+ },
+ "models/rolls_royce_cullinan.jpg": {
+  "file": "File:2019_Rolls-Royce_Cullinan_V12_Automatic_6.75_Front.jpg",
+  "page": "",
+  "author": "",
+  "license": ""
+ },
+ "models/bentley_continental_gt.jpg": {
+  "file": "File:Bentley_Continental_GT_First_Edition_(49919050697)_(cropped)_(cropped).jpg",
+  "page": "",
+  "author": "",
+  "license": ""
+ },
+ "models/bentley_bentayga.jpg": {
+  "file": "File:Bentley_Bentayga_V8_(FL)_IMG_0005.jpg",
+  "page": "",
+  "author": "",
+  "license": ""
+ },
+ "models/mg_hs.jpg": {
+  "file": "File:MG_HS_Hybrid+_Luxury_(II)_–_f_12032026.jpg",
+  "page": "",
+  "author": "",
+  "license": ""
+ },
+ "models/ferrari_testarossa.jpg": {
+  "file": "File:Ferrari_Testarossa_IMG_3043.jpg",
+  "page": "",
+  "author": "",
+  "license": ""
+ },
+ "models/ferrari_f40.jpg": {
+  "file": "File:F40_Ferrari_20090509.jpg",
+  "page": "",
+  "author": "",
+  "license": ""
+ },
+ "models/ferrari_roma.jpg": {
+  "file": "File:2021_Ferrari_Roma_in_Rosso_Fiorano,_front_right.jpg",
+  "page": "",
+  "author": "",
+  "license": ""
+ },
+ "models/lamborghini_countach.jpg": {
+  "file": "File:Lamborghini_Countach_-_Flickr_-_exfordy_(2)_(cropped-2).jpg",
+  "page": "",
+  "author": "",
+  "license": ""
+ },
+ "models/lamborghini_aventador.jpg": {
+  "file": "File:Lamborghini_Aventador_S_(44554).jpg",
+  "page": "",
+  "author": "",
+  "license": ""
+ },
+ "models/lamborghini_urus.jpg": {
+  "file": "File:Lamborghini_Urus_SE_DSC_8524.jpg",
+  "page": "",
+  "author": "",
+  "license": ""
+ },
+ "models/fiat_500_2007.jpg": {
+  "file": "File:Fiat_500_(2007)_02.JPG",
+  "page": "",
+  "author": "",
+  "license": ""
+ },
+ "models/fiat_panda.jpg": {
+  "file": "File:2018_Fiat_Panda_Easy_1.2.jpg",
+  "page": "",
+  "author": "",
+  "license": ""
+ },
+ "models/peugeot_208.jpg": {
+  "file": "File:Peugeot_208_PureTech_130_EAT8_Allure_GT-Line_(II)_–_f_17102021.jpg",
+  "page": "",
+  "author": "",
+  "license": ""
+ },
+ "models/peugeot_3008.jpg": {
+  "file": "File:Peugeot_e-3008_Automesse_Ludwigsburg_2024_IMG_1360.jpg",
+  "page": "",
+  "author": "",
+  "license": ""
+ },
+ "models/peugeot_508.jpg": {
+  "file": "File:2019_Peugeot_508_GT-Line_BlueHDi_1.5_(130_PS)_Front.jpg",
+  "page": "",
+  "author": "",
+  "license": ""
+ },
+ "models/renault_clio.jpg": {
+  "file": "File:Renault_Clio_(V,_Facelift)_–_f_02092025.jpg",
+  "page": "",
+  "author": "",
+  "license": ""
+ },
+ "models/renault_m_gane.jpg": {
+  "file": "File:2017_Renault_Megane_Dynamique_S_NAV_DC_1.5_Front.jpg",
+  "page": "",
+  "author": "",
+  "license": ""
+ },
+ "models/koda_octavia.jpg": {
+  "file": "File:Skoda_Octavia_IV_liftback_(cropped).jpg",
+  "page": "",
+  "author": "",
+  "license": ""
+ },
+ "models/koda_superb.jpg": {
+  "file": "File:Skoda_Superb_L&K_(IV)_–_f_12042026.jpg",
+  "page": "",
+  "author": "",
+  "license": ""
+ },
+ "models/volvo_240.jpg": {
+  "file": "File:1988-1991_Volvo_240_GL_station_wagon_(2011-06-15)_01.jpg",
+  "page": "",
+  "author": "",
+  "license": ""
+ },
+ "models/volvo_xc90.jpg": {
+  "file": "File:Volvo_XC90_T8_AWD_Plug-in_Hybrid_Plus_(II,_2._Facelift)_–_f_03102025.jpg",
+  "page": "",
+  "author": "",
+  "license": ""
+ },
+ "models/volvo_s60.jpg": {
+  "file": "File:Volvo_S60_(3rd_generation)_IMG_8468.jpg",
+  "page": "",
+  "author": "",
+  "license": ""
+ },
+ "models/geely_coolray.jpg": {
+  "file": "File:2018_Geely_Binyue.jpg",
+  "page": "",
+  "author": "",
+  "license": ""
+ },
+ "models/geely_emgrand.jpg": {
+  "file": "File:Moscow,_Geely_Emgrand_(2nd_gen)_Aug_2025_01_(cropped).jpg",
+  "page": "",
+  "author": "",
+  "license": ""
+ },
+ "models/chery_tiggo_7.jpg": {
+  "file": "File:Chery_Tiggo_7_II_014_(cropped).jpg",
+  "page": "",
+  "author": "",
+  "license": ""
+ },
+ "models/chery_tiggo_8.jpg": {
+  "file": "File:Chery_Tiggo_8_Plus_018_(cropped).jpg",
+  "page": "",
+  "author": "",
+  "license": ""
+ },
+ "models/changan_cs35.jpg": {
+  "file": "File:2014_Chang'an_CS35,_front_8.4.18.jpg",
+  "page": "",
+  "author": "",
+  "license": ""
+ },
+ "models/changan_cs75.jpg": {
+  "file": "File:Changan_CS75_Plus_IV_005.jpg",
+  "page": "",
+  "author": "",
+  "license": ""
+ },
+ "models/byd_han.jpg": {
+  "file": "File:2023_BYD_Han_DM-i_(facelift),_front_8.17.23.jpg",
+  "page": "",
+  "author": "",
+  "license": ""
+ },
+ "models/byd_atto_3.jpg": {
+  "file": "File:BYD_Atto_3_1X7A6491.jpg",
+  "page": "",
+  "author": "",
+  "license": ""
+ },
+ "models/byd_seal.jpg": {
+  "file": "File:2022_BYD_Seal.jpg",
+  "page": "",
+  "author": "",
+  "license": ""
  }
 }
