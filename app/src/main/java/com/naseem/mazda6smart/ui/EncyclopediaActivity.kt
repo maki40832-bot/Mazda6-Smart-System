@@ -84,6 +84,10 @@ class EncyclopediaActivity : BaseActivity() {
         models.adapter = ModelAdapter(m.models)
     }
 
+    private val cache = object : android.util.LruCache<String, android.graphics.Bitmap>(12 * 1024 * 1024) {
+        override fun sizeOf(key: String, value: android.graphics.Bitmap) = value.byteCount
+    }
+
     private inner class ModelAdapter(private val items: List<CarModel>) : ArrayAdapter<CarModel>(this@EncyclopediaActivity, R.layout.item_model, items) {
         override fun getView(position: Int, convertView: View?, parent: ViewGroup): View {
             val v = convertView ?: LayoutInflater.from(context).inflate(R.layout.item_model, parent, false)
@@ -91,8 +95,19 @@ class EncyclopediaActivity : BaseActivity() {
             v.findViewById<TextView>(R.id.model_name).text = m.name
             v.findViewById<TextView>(R.id.model_info).text = "${m.years}  ·  ${Labels.body(context, m.body)}"
             val img = v.findViewById<ImageView>(R.id.model_image)
-            val fallback = if (m.name.startsWith("Mazda6")) R.drawable.car_mazda6 else R.drawable.ic_cars
-            WikiImageLoader.get(context).load(m.wiki, img, fallback)
+            val asset = com.naseem.mazda6smart.util.Photos.modelAsset(m.wiki)
+            val local = cache[asset] ?: try {
+                context.assets.open(asset).use { com.naseem.mazda6smart.util.Photos.decode(it.readBytes(), 320) }
+            } catch (e: Exception) { null }
+            img.tag = m.wiki
+            if (local != null) {
+                cache[asset] = local
+                img.setImageBitmap(local)
+            } else {
+                // not bundled → try Wikipedia online
+                val fallback = if (m.name.startsWith("Mazda6")) R.drawable.car_mazda6 else R.drawable.ic_cars
+                WikiImageLoader.get(context).load(m.wiki, img, fallback)
+            }
             return v
         }
     }

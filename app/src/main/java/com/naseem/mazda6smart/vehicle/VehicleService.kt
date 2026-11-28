@@ -11,8 +11,14 @@ import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.content.pm.ServiceInfo
+import android.location.GnssStatus
+import android.location.Location
+import android.location.LocationListener
+import android.location.LocationManager
 import android.os.Build
+import android.os.Bundle
 import android.os.IBinder
+import android.os.Looper
 import androidx.core.app.NotificationCompat
 import androidx.core.app.ServiceCompat
 import androidx.core.content.ContextCompat
@@ -23,47 +29,58 @@ import com.naseem.mazda6.core.alerts.VehicleReadings
 import com.naseem.mazda6.core.battery.BatteryAnalyzer
 import com.naseem.mazda6.core.obd.ElmSession
 import com.naseem.mazda6.core.obd.Pid
+import com.naseem.mazda6.core.perf.PerformanceTimer
 import com.naseem.mazda6.core.trip.TripRecorder
 import com.naseem.mazda6.core.trip.TripSample
+import com.naseem.mazda6.core.trip.TripSummary
 import com.naseem.mazda6smart.App
 import com.naseem.mazda6smart.R
 import com.naseem.mazda6smart.data.Db
 import com.naseem.mazda6smart.ui.AlertText
 import com.naseem.mazda6smart.ui.MainActivity
 import com.naseem.mazda6smart.util.Prefs
+import com.naseem.mazda6smart.util.Prefs3
 
 /**
- * Foreground service that owns the OBD connection, polls REAL data, records trips,
- * logs battery voltage and raises alerts. Read-only: it never sends anything outside CommandPolicy.
+ * Foreground service: head-unit GPS (always) + optional OBD-II connection (read-only).
+ * Records trips (OBD when connected, GPS otherwise), logs battery voltage, raises alerts, times 0–100.
  */
-class VehicleService : Service() {
+class VehicleService : Service(), LocationListener {
 
-    @Volatile private var running = false
+    @Volatile private var obdRunning = false
     private var worker: Thread? = null
     @Volatile private var session: ElmSession? = null
     private val alerts = AlertEngine()
-    private val trips = TripRecorder()
+    private val obdTrips = TripRecorder()
+    private val gpsTrips = TripRecorder(endAfterMs = 5 * 60_000L)
+    private val perf = PerformanceTimer()
+    private var gpsStarted = false
+    private var gnssCallback: Any? = null
+    @Volatile private var requestDtcRead = true
 
     override fun onBind(intent: Intent?): IBinder? = null
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
+        startInForeground(getString(if (obdRunning) R.string.obd_connected else R.string.service_running))
+        startGps()
         when (intent?.action) {
-            ACTION_DISCONNECT -> { stopAll(); return START_NOT_STICKY }
+            ACTION_DISCONNECT -> { stopObd(); return START_STICKY }
             ACTION_READ_DTCS -> { requestDtcRead = true; return START_STICKY }
-        }
-        startInForeground(getString(R.string.obd_connecting))
-        val address = intent?.getStringExtra(EXTRA_ADDRESS) ?: Prefs.adapterAddress(this)
-        if (address == null) { stopAll(); return START_NOT_STICKY }
-        Prefs.setAdapterAddress(this, address)
-        if (!running) {
-            running = true
-            worker = Thread({ runLoop(address) }, "vehicle-obd").apply { isDaemon = true; start() }
+            ACTION_RESET_PERF -> { perf.reset(); publishPerf(); return START_STICKY }
+            ACTION_CONNECT -> {
+                val address = intent.getStringExtra(EXTRA_ADDRESS) ?: Prefs.adapterAddress(this)
+                if (address != null) startObd(address)
+            }
         }
         return START_STICKY
     }
 
     private fun startInForeground(text: String) {
-        val type = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) ServiceInfo.FOREGROUND_SERVICE_TYPE_CONNECTED_DEVICE else 0
+        var type = 0
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            type = ServiceInfo.FOREGROUND_SERVICE_TYPE_CONNECTED_DEVICE
+            if (hasLocation()) type = type or ServiceInfo.FOREGROUND_SERVICE_TYPE_LOCATION
+        }
         ServiceCompat.startForeground(this, NOTIF_SERVICE, buildNotification(text), type)
     }
 
@@ -85,11 +102,86 @@ class VehicleService : Service() {
         getSystemService(NotificationManager::class.java)?.notify(NOTIF_SERVICE, buildNotification(text))
     }
 
+    // ------------------------------------------------------------------ GPS
+    private fun hasLocation() =
+        ContextCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED
+
+    @SuppressLint("MissingPermission")
+    private fun startGps() {
+        if (gpsStarted || !hasLocation()) return
+        val lm = getSystemService(Context.LOCATION_SERVICE) as? LocationManager ?: return
+        try {
+            if (lm.allProviders.contains(LocationManager.GPS_PROVIDER)) {
+                lm.requestLocationUpdates(LocationManager.GPS_PROVIDER, 1000L, 0f, this, Looper.getMainLooper())
+                gpsStarted = true
+            }
+            if (lm.allProviders.contains(LocationManager.NETWORK_PROVIDER)) {
+                lm.requestLocationUpdates(LocationManager.NETWORK_PROVIDER, 60_000L, 50f, this, Looper.getMainLooper())
+            }
+            val cb = object : GnssStatus.Callback() {
+                override fun onSatelliteStatusChanged(status: GnssStatus) {
+                    var used = 0
+                    for (i in 0 until status.satelliteCount) if (status.usedInFix(i)) used++
+                    VehicleHub.update { it.copy(gpsSatellites = used) }
+                }
+            }
+            lm.registerGnssStatusCallback(cb)
+            gnssCallback = cb
+            (lm.getLastKnownLocation(LocationManager.GPS_PROVIDER) ?: lm.getLastKnownLocation(LocationManager.NETWORK_PROVIDER))
+                ?.let { Prefs3.setLastPosition(this, it.latitude, it.longitude) }
+        } catch (e: Exception) { }
+    }
+
+    override fun onLocationChanged(loc: Location) {
+        Prefs3.setLastPosition(this, loc.latitude, loc.longitude)
+        if (loc.provider != LocationManager.GPS_PROVIDER) return
+        val now = System.currentTimeMillis()
+        val speed = if (loc.hasSpeed()) loc.speed * 3.6 else null
+        // GPS trips only while OBD isn't recording (avoids double counting)
+        var gpsTrip: TripSummary? = null
+        if (!obdRunning || VehicleHub.state.connection != Connection.CONNECTED) {
+            val moving = (speed ?: 0.0) >= 3.0
+            saveTrip(gpsTrips.feed(TripSample(now, speed, null, null, engineOn = moving)), "gps")
+            gpsTrip = gpsTrips.current(now)
+        }
+        if (VehicleHub.state.live[Pid.SPEED] == null) feedPerf(now, speed)
+        VehicleHub.update {
+            it.copy(gpsFix = true, gpsSpeed = speed, gpsBearing = if (loc.hasBearing()) loc.bearing else it.gpsBearing,
+                gpsAltitude = if (loc.hasAltitude()) loc.altitude else null, gpsAccuracy = loc.accuracy, gpsTrip = gpsTrip)
+        }
+    }
+
+    @Deprecated("Deprecated in Java")
+    override fun onStatusChanged(provider: String?, status: Int, extras: Bundle?) {}
+    override fun onProviderEnabled(provider: String) {}
+    override fun onProviderDisabled(provider: String) { if (provider == LocationManager.GPS_PROVIDER) VehicleHub.update { it.copy(gpsFix = false, gpsSpeed = null) } }
+
+    // ------------------------------------------------------------------ 0-100
+    private fun feedPerf(now: Long, speed: Double?) {
+        val r = perf.feed(now, speed)
+        if (r != null) {
+            val best = Prefs3.best0to100(this)
+            if (best == 0L || r.zeroTo100Ms < best) Prefs3.setBest0to100(this, r.zeroTo100Ms)
+            VehicleHub.update { it.copy(perfLast0to100 = r.zeroTo100Ms, perfLast0to60 = r.zeroTo60Ms) }
+        }
+        publishPerf()
+    }
+
+    private fun publishPerf() = VehicleHub.update { it.copy(perfPhase = perf.phase.name, perfStart = perf.startMs) }
+
+    // ------------------------------------------------------------------ OBD
+    private fun startObd(address: String) {
+        Prefs.setAdapterAddress(this, address)
+        if (obdRunning) return
+        obdRunning = true
+        worker = Thread({ runLoop(address) }, "vehicle-obd").apply { isDaemon = true; start() }
+    }
+
     @SuppressLint("MissingPermission")
     private fun runLoop(address: String) {
         var backoffMs = 3_000L
         var firstAttempt = true
-        while (running) {
+        while (obdRunning) {
             VehicleHub.update { it.copy(connection = if (firstAttempt) Connection.CONNECTING else Connection.RECONNECTING, error = null) }
             try {
                 if (!hasBluetoothPermission()) throw IllegalStateException(getString(R.string.diag_permission))
@@ -108,6 +200,7 @@ class VehicleService : Service() {
                     it.copy(connection = Connection.CONNECTED, deviceName = device.name, supported = s.supported,
                         protocol = s.protocol, adapterVersion = s.adapterVersion, vin = vin ?: Prefs.vin(this), error = null)
                 }
+                saveTrip(gpsTrips.finish(), "gps") // OBD takes over trip recording
                 updateNotification(getString(R.string.obd_connected))
                 backoffMs = 3_000L
                 firstAttempt = false
@@ -116,21 +209,19 @@ class VehicleService : Service() {
                 VehicleHub.update { it.copy(error = e.message ?: e.javaClass.simpleName) }
             } finally {
                 session?.close(); session = null
-                saveTrip(trips.finish())
+                saveTrip(obdTrips.finish(), "obd")
                 VehicleHub.update { it.copy(live = emptyMap(), adapterVoltage = null, battery = null, currentTrip = null) }
             }
-            if (!running) break
-            // Auto-reconnect (adapter unplugged / ignition cycled)
+            if (!obdRunning) break
             firstAttempt = false
             VehicleHub.update { it.copy(connection = Connection.RECONNECTING) }
             updateNotification(getString(R.string.obd_reconnecting))
             sleep(backoffMs)
             backoffMs = (backoffMs * 2).coerceAtMost(60_000L)
         }
-        VehicleHub.update { VehicleState(vin = Prefs.vin(this)) }
+        VehicleHub.update { it.copy(connection = Connection.DISCONNECTED) }
+        updateNotification(getString(R.string.service_running))
     }
-
-    @Volatile private var requestDtcRead = true
 
     private fun pollLoop(s: ElmSession) {
         var cycle = 0L
@@ -138,7 +229,7 @@ class VehicleService : Service() {
         var lastBatteryLog = 0L
         val fast = Pid.FAST.filter { s.isSupported(it) }
         val slowList = Pid.SLOW.filter { s.isSupported(it) }
-        while (running) {
+        while (obdRunning) {
             val now = System.currentTimeMillis()
             val values = HashMap<Pid, Double>(s.readAll(fast))
             if (cycle % 5 == 0L) slow = s.readAll(slowList)
@@ -163,7 +254,8 @@ class VehicleService : Service() {
                 Db.get(this).logBattery(voltage, battery.engineRunning); lastBatteryLog = now
             }
 
-            saveTrip(trips.feed(TripSample(now, values[Pid.SPEED], rpm, values[Pid.MAF])))
+            saveTrip(obdTrips.feed(TripSample(now, values[Pid.SPEED], rpm, values[Pid.MAF])), "obd")
+            values[Pid.SPEED]?.let { feedPerf(now, it) }
 
             val prev = VehicleHub.state
             val newAlerts = alerts.update(VehicleReadings(
@@ -180,16 +272,16 @@ class VehicleService : Service() {
                     storedDtcs = stored ?: it.storedDtcs, pendingDtcs = pending ?: it.pendingDtcs,
                     permanentDtcs = permanent ?: it.permanentDtcs,
                     dtcReadTime = if (stored != null) now else it.dtcReadTime,
-                    currentTrip = trips.current(now), alerts = alerts.activeAlerts, lastUpdate = now,
+                    currentTrip = obdTrips.current(now), alerts = alerts.activeAlerts, lastUpdate = now,
                 )
             }
             cycle++
-            sleep(if (rpm != null && rpm > 0) 250 else 1_500) // slower polling with engine off
+            sleep(if (rpm != null && rpm > 0) 250 else 1_500)
         }
     }
 
-    private fun saveTrip(t: com.naseem.mazda6.core.trip.TripSummary?) {
-        if (t != null && t.distanceKm >= 0.1) Db.get(this).addTrip(t, "obd")
+    private fun saveTrip(t: TripSummary?, source: String) {
+        if (t != null && t.distanceKm >= 0.1) Db.get(this).addTrip(t, source)
     }
 
     private fun notifyAlert(a: Alert) {
@@ -213,42 +305,49 @@ class VehicleService : Service() {
         try { Thread.sleep(ms) } catch (e: InterruptedException) { }
     }
 
-    private fun stopAll() {
-        running = false
+    private fun stopObd() {
+        obdRunning = false
         session?.close()
         worker?.interrupt()
         VehicleHub.update { it.copy(connection = Connection.DISCONNECTED) }
-        ServiceCompat.stopForeground(this, ServiceCompat.STOP_FOREGROUND_REMOVE)
-        stopSelf()
     }
 
     override fun onDestroy() {
-        running = false
-        session?.close()
-        worker?.interrupt()
+        stopObd()
+        val lm = getSystemService(Context.LOCATION_SERVICE) as? LocationManager
+        try {
+            lm?.removeUpdates(this)
+            (gnssCallback as? GnssStatus.Callback)?.let { lm?.unregisterGnssStatusCallback(it) }
+        } catch (e: Exception) { }
+        saveTrip(gpsTrips.finish(), "gps")
         super.onDestroy()
     }
 
     companion object {
+        const val ACTION_START = "com.naseem.mazda6smart.START"
+        const val ACTION_CONNECT = "com.naseem.mazda6smart.CONNECT"
         const val ACTION_DISCONNECT = "com.naseem.mazda6smart.DISCONNECT"
         const val ACTION_READ_DTCS = "com.naseem.mazda6smart.READ_DTCS"
+        const val ACTION_RESET_PERF = "com.naseem.mazda6smart.RESET_PERF"
         const val EXTRA_ADDRESS = "address"
         private const val NOTIF_SERVICE = 7
 
-        fun connect(ctx: Context, address: String?) {
-            val i = Intent(ctx, VehicleService::class.java)
+        private fun send(ctx: Context, action: String, address: String? = null) {
+            val i = Intent(ctx, VehicleService::class.java).setAction(action)
             if (address != null) i.putExtra(EXTRA_ADDRESS, address)
-            ContextCompat.startForegroundService(ctx, i)
+            try { ContextCompat.startForegroundService(ctx, i) } catch (e: Exception) { }
         }
 
-        fun disconnect(ctx: Context) {
-            if (VehicleHub.state.connection == Connection.DISCONNECTED) return
-            ctx.startService(Intent(ctx, VehicleService::class.java).setAction(ACTION_DISCONNECT))
+        /** Starts GPS monitoring (and OBD auto-connect when enabled). Safe to call repeatedly. */
+        fun start(ctx: Context) {
+            if (Prefs.autoConnect(ctx) && Prefs.adapterAddress(ctx) != null && VehicleHub.state.connection == Connection.DISCONNECTED) {
+                send(ctx, ACTION_CONNECT)
+            } else send(ctx, ACTION_START)
         }
 
-        fun readDtcs(ctx: Context) {
-            if (VehicleHub.state.connection != Connection.CONNECTED) return
-            ctx.startService(Intent(ctx, VehicleService::class.java).setAction(ACTION_READ_DTCS))
-        }
+        fun connect(ctx: Context, address: String?) = send(ctx, ACTION_CONNECT, address)
+        fun disconnect(ctx: Context) = send(ctx, ACTION_DISCONNECT)
+        fun readDtcs(ctx: Context) = send(ctx, ACTION_READ_DTCS)
+        fun resetPerf(ctx: Context) = send(ctx, ACTION_RESET_PERF)
     }
 }

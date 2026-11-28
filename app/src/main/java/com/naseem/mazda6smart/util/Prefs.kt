@@ -53,3 +53,40 @@ object Prefs {
 
     fun fmt(v: Double, decimals: Int = 1): String = String.format(Locale.US, "%.${decimals}f", v)
 }
+
+/** v3 settings (photos, prayer, radio, HUD…). */
+object Prefs3 {
+    private fun p(ctx: Context) = Prefs.get(ctx)
+
+    /** "asset:<path>" or "user" (photo chosen by the user) — car shown on the dashboard. */
+    fun heroPhoto(ctx: Context): String = p(ctx).getString("hero", "asset:photos/hero/mazda6_red_1.webp")!!
+    fun setHeroPhoto(ctx: Context, v: String) = p(ctx).edit().putString("hero", v).apply()
+
+    /** "asset:<path>", "user" or "none". */
+    fun background(ctx: Context): String = p(ctx).getString("bg", "asset:photos/bg/road_1.webp")!!
+    fun setBackground(ctx: Context, v: String) = p(ctx).edit().putString("bg", v).apply()
+
+    fun prayerMethod(ctx: Context): String = p(ctx).getString("prayer_method", "OMAN")!!
+    fun setPrayerMethod(ctx: Context, v: String) = p(ctx).edit().putString("prayer_method", v).apply()
+    fun prayerAdjust(ctx: Context, prayer: String): Int = p(ctx).getInt("prayer_adj_$prayer", 0)
+    fun setPrayerAdjust(ctx: Context, prayer: String, v: Int) = p(ctx).edit().putInt("prayer_adj_$prayer", v).apply()
+
+    /** Last known position (GPS); defaults to Muscat until the first fix. */
+    fun lastLat(ctx: Context): Double = p(ctx).getFloat("lat", 23.588f).toDouble()
+    fun lastLng(ctx: Context): Double = p(ctx).getFloat("lng", 58.3829f).toDouble()
+    fun hasFix(ctx: Context): Boolean = p(ctx).contains("lat")
+    fun setLastPosition(ctx: Context, lat: Double, lng: Double) =
+        p(ctx).edit().putFloat("lat", lat.toFloat()).putFloat("lng", lng.toFloat()).apply()
+
+    fun mediaSource(ctx: Context): String = p(ctx).getString("media_source", "radio")!!
+    fun setMediaSource(ctx: Context, v: String) = p(ctx).edit().putString("media_source", v).apply()
+
+    fun hudMirror(ctx: Context) = p(ctx).getBoolean("hud_mirror", false)
+    fun setHudMirror(ctx: Context, v: Boolean) = p(ctx).edit().putBoolean("hud_mirror", v).apply()
+
+    fun best0to100(ctx: Context): Long = p(ctx).getLong("best_0_100", 0L)
+    fun setBest0to100(ctx: Context, v: Long) = p(ctx).edit().putLong("best_0_100", v).apply()
+
+    /** Package-name fragment of the app whose notifications are shown on the dashboard. */
+    fun notesApp(ctx: Context): String = p(ctx).getString("notes_app", "infocar")!!
+}

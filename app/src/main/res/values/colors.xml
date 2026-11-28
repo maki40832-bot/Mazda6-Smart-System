@@ -10,4 +10,5 @@
     <color name="mz_text_dim">#FF9E9E9E</color>
     <color name="mz_ok">#FF2ECC71</color>
     <color name="mz_warn">#FFF5A623</color>
+    <color name="mz_pink">#FFFF3B5C</color>
 </resources>

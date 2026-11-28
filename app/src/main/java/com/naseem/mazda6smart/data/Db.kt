@@ -23,7 +23,7 @@ data class DtcRow(val time: Long, val code: String, val kind: String)
 data class BatteryPoint(val time: Long, val voltage: Double, val running: Boolean)
 
 /** Plain SQLite (no annotation processing) — light on a 4 GB / Android 8.1 head unit. */
-class Db private constructor(ctx: Context) : SQLiteOpenHelper(ctx, "mazda6.db", null, 1) {
+class Db private constructor(ctx: Context) : SQLiteOpenHelper(ctx, "mazda6.db", null, 2) {
 
     override fun onCreate(db: SQLiteDatabase) {
         db.execSQL("CREATE TABLE trips(id INTEGER PRIMARY KEY AUTOINCREMENT, start INTEGER, end_ INTEGER, km REAL, max_speed REAL, idle_ms INTEGER, fuel_l REAL, source TEXT, note TEXT)")
@@ -32,9 +32,39 @@ class Db private constructor(ctx: Context) : SQLiteOpenHelper(ctx, "mazda6.db", 
         db.execSQL("CREATE TABLE battery_log(time INTEGER, voltage REAL, running INTEGER)")
         db.execSQL("CREATE INDEX idx_trips_start ON trips(start)")
         db.execSQL("CREATE INDEX idx_battery_time ON battery_log(time)")
+        createV2(db)
     }
 
-    override fun onUpgrade(db: SQLiteDatabase, oldVersion: Int, newVersion: Int) {}
+    private fun createV2(db: SQLiteDatabase) {
+        db.execSQL("CREATE TABLE IF NOT EXISTS refuel(id INTEGER PRIMARY KEY AUTOINCREMENT, time INTEGER, odo INTEGER, liters REAL, cost REAL, full INTEGER)")
+    }
+
+    override fun onUpgrade(db: SQLiteDatabase, oldVersion: Int, newVersion: Int) {
+        if (oldVersion < 2) createV2(db)
+    }
+
+    // ---- fuel log ----
+    fun addRefuel(r: com.naseem.mazda6.core.fuel.Refuel): Long = writableDatabase.insert("refuel", null, ContentValues().apply {
+        put("time", r.timeMs); put("odo", r.odometerKm); put("liters", r.liters)
+        if (r.cost != null) put("cost", r.cost) else putNull("cost"); put("full", if (r.fullTank) 1 else 0)
+    })
+
+    fun refuels(): List<Pair<Long, com.naseem.mazda6.core.fuel.Refuel>> {
+        val out = ArrayList<Pair<Long, com.naseem.mazda6.core.fuel.Refuel>>()
+        readableDatabase.rawQuery("SELECT id,time,odo,liters,cost,full FROM refuel ORDER BY odo DESC", null).use { c ->
+            while (c.moveToNext()) out += c.getLong(0) to com.naseem.mazda6.core.fuel.Refuel(
+                c.getLong(1), c.getInt(2), c.getDouble(3), if (c.isNull(4)) null else c.getDouble(4), c.getInt(5) == 1)
+        }
+        return out
+    }
+
+    fun deleteRefuel(id: Long) = writableDatabase.delete("refuel", "id=?", arrayOf(id.toString()))
+
+    /** Distance and driving time since [sinceMs] (all sources). */
+    fun drivenSince(sinceMs: Long): Pair<Double, Long> =
+        readableDatabase.rawQuery("SELECT COALESCE(SUM(km),0), COALESCE(SUM(end_-start),0) FROM trips WHERE start>=?", arrayOf(sinceMs.toString())).use { c ->
+            c.moveToFirst(); c.getDouble(0) to c.getLong(1)
+        }
 
     // ---- trips ----
     fun addTrip(t: TripSummary, source: String, note: String = ""): Long = writableDatabase.insert("trips", null, ContentValues().apply {
@@ -60,7 +90,7 @@ class Db private constructor(ctx: Context) : SQLiteOpenHelper(ctx, "mazda6.db", 
     fun deleteTrip(id: Long) = writableDatabase.delete("trips", "id=?", arrayOf(id.toString()))
 
     fun kmSince(timeMs: Long): Double =
-        readableDatabase.rawQuery("SELECT COALESCE(SUM(km),0) FROM trips WHERE start>=? AND source='obd'", arrayOf(timeMs.toString())).use { c ->
+        readableDatabase.rawQuery("SELECT COALESCE(SUM(km),0) FROM trips WHERE start>=? AND source IN ('obd','gps')", arrayOf(timeMs.toString())).use { c ->
             if (c.moveToFirst()) c.getDouble(0) else 0.0
         }
 

@@ -22,6 +22,16 @@ import com.naseem.mazda6smart.ui.MaintenanceActivity
 import com.naseem.mazda6smart.ui.MediaActivity
 import com.naseem.mazda6smart.ui.SettingsActivity
 import com.naseem.mazda6smart.ui.TripsActivity
+import com.naseem.mazda6smart.ui.CarMenuActivity
+import com.naseem.mazda6smart.ui.AppsActivity
+import com.naseem.mazda6smart.ui.RadioActivity
+import com.naseem.mazda6smart.ui.NotesActivity
+import com.naseem.mazda6smart.ui.PrayerActivity
+import com.naseem.mazda6smart.ui.HudActivity
+import com.naseem.mazda6smart.ui.PerformanceActivity
+import com.naseem.mazda6smart.ui.FuelActivity
+import androidx.test.rule.GrantPermissionRule
+import org.junit.Rule
 import com.naseem.mazda6smart.util.Compat
 import com.naseem.mazda6smart.util.Prefs
 import org.junit.Assert.assertEquals
@@ -42,8 +52,14 @@ class DeviceCompatibilityTest {
     private val screens: List<Class<out Activity>> = listOf(
         MainActivity::class.java, EngineActivity::class.java, DiagnosticsActivity::class.java, BatteryActivity::class.java,
         TripsActivity::class.java, ComfortActivity::class.java, MediaActivity::class.java, MaintenanceActivity::class.java,
-        EncyclopediaActivity::class.java, SettingsActivity::class.java,
+        EncyclopediaActivity::class.java, SettingsActivity::class.java, CarMenuActivity::class.java, AppsActivity::class.java,
+        RadioActivity::class.java, NotesActivity::class.java, PrayerActivity::class.java, HudActivity::class.java,
+        PerformanceActivity::class.java, FuelActivity::class.java,
     )
+
+    @get:Rule
+    val permissions: GrantPermissionRule = GrantPermissionRule.grant(
+        android.Manifest.permission.ACCESS_FINE_LOCATION, android.Manifest.permission.ACCESS_COARSE_LOCATION)
 
     private fun setLanguage(lang: String) {
         Prefs.setLanguage(ctx, lang)
@@ -86,6 +102,22 @@ class DeviceCompatibilityTest {
         val nativeMb = Debug.getNativeHeapAllocatedSize() / (1024 * 1024)
         println("MEMORY: java heap ${usedMb}MB native ${nativeMb}MB")
         assertTrue("Java heap ${usedMb}MB", usedMb < 96)
+    }
+
+    @Test fun prayerTimesAreSane() {
+        val t = com.naseem.mazda6smart.info.Prayers.forDay(ctx, java.util.Calendar.getInstance())
+        val order = com.naseem.mazda6smart.info.Prayers.FIVE.map { t[it] }
+        assertEquals(order.sorted(), order)
+    }
+
+    @Test fun bundledPhotosExist() {
+        for (p in listOf("photos/hero/mazda6_red_1.webp", "photos/hero/mazda6_red_2.webp", "photos/bg/road_1.webp", "photos/bg/road_2.webp")) {
+            assertTrue(p, com.naseem.mazda6smart.util.Photos.load(ctx, "asset:$p", "", 800) != null)
+        }
+        val models = Encyclopedia.makers(ctx).flatMap { it.models }
+        val withPhoto = models.count { com.naseem.mazda6smart.util.Photos.assetExists(ctx, com.naseem.mazda6smart.util.Photos.modelAsset(it.wiki)) }
+        println("PHOTOS: $withPhoto / ${models.size} models have a bundled photo")
+        assertTrue(withPhoto >= models.size - 3)
     }
 
     @Test fun encyclopediaLoads() {

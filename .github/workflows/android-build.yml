@@ -62,7 +62,7 @@ jobs:
           if-no-files-found: ignore
 
   device-test:
-    name: Android 8.1 emulator (4 GB RAM / 16 GB storage)
+    name: Android 8.1 emulator (4 GB RAM / 16 GB storage, 1024x600)
     runs-on: ubuntu-latest
     needs: build
     timeout-minutes: 45
@@ -92,7 +92,24 @@ jobs:
           profile: pixel_c
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
           disable-animations: true
-          script: ./gradlew --no-daemon :app:connectedDebugAndroidTest
+          script: |
+            adb shell wm size 1024x600
+            adb shell wm density 160
+            adb emu geo fix 58.3829 23.5880
+            ./gradlew --no-daemon :app:connectedDebugAndroidTest || (mkdir -p shots && adb pull /data/local/tmp/shots shots/ ; exit 1)
+            mkdir -p shots && adb pull /data/local/tmp/shots shots/
+
+      - name: Publish screenshots to the 'screenshots' branch
+        if: always()
+        run: |
+          if [ -d shots/shots ]; then
+            mkdir -p /tmp/out && cp shots/shots/*.png /tmp/out/ || true
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git checkout --orphan screenshots-tmp
+            git rm -rf -q . || true
+            cp /tmp/out/*.png . && git add *.png && git commit -q -m "Emulator screenshots ${{ github.sha }}" && git push -f origin HEAD:screenshots
+          fi
 
       - uses: actions/upload-artifact@v4
         if: always()

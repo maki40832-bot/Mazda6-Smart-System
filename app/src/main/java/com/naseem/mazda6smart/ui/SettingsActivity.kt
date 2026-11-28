@@ -29,6 +29,7 @@ import com.naseem.mazda6smart.vehicle.VehicleService
 import com.naseem.mazda6smart.vehicle.VehicleState
 
 class SettingsActivity : BaseActivity() {
+    companion object { private const val REQ_HERO = 61; private const val REQ_BG = 62 }
 
     override val observesVehicle = true
 
@@ -63,6 +64,39 @@ class SettingsActivity : BaseActivity() {
         left.addSection(getString(R.string.settings_temp))
         left.addView(radios(listOf(R.string.temp_c, R.string.temp_f), if (Prefs.useFahrenheit(this)) 1 else 0) { i -> Prefs.setFahrenheit(this, i == 1) })
         left.addView(switch(R.string.settings_keep_screen, Prefs.keepScreenOn(this)) { Prefs.setKeepScreenOn(this, it); applyKeepScreen() })
+
+        // --- Photos ---
+        left.addSection(getString(R.string.set_photos))
+        left.addNote(getString(R.string.set_hero), R.color.mz_text, 16f)
+        left.addView(radios(listOf(R.string.photo_red_1, R.string.photo_red_2, R.string.photo_mine),
+            when (com.naseem.mazda6smart.util.Prefs3.heroPhoto(this)) {
+                "asset:photos/hero/mazda6_red_2.webp" -> 1; "user" -> 2; else -> 0
+            }) { i ->
+            when (i) {
+                0 -> com.naseem.mazda6smart.util.Prefs3.setHeroPhoto(this, "asset:photos/hero/mazda6_red_1.webp")
+                1 -> com.naseem.mazda6smart.util.Prefs3.setHeroPhoto(this, "asset:photos/hero/mazda6_red_2.webp")
+                else -> pick(REQ_HERO)
+            }
+        })
+        left.addNote(getString(R.string.set_bg), R.color.mz_text, 16f)
+        left.addView(radios(listOf(R.string.photo_road_1, R.string.photo_road_2, R.string.photo_mine, R.string.photo_none),
+            when (com.naseem.mazda6smart.util.Prefs3.background(this)) {
+                "asset:photos/bg/road_2.webp" -> 1; "user" -> 2; "none" -> 3; else -> 0
+            }) { i ->
+            when (i) {
+                0 -> com.naseem.mazda6smart.util.Prefs3.setBackground(this, "asset:photos/bg/road_1.webp")
+                1 -> com.naseem.mazda6smart.util.Prefs3.setBackground(this, "asset:photos/bg/road_2.webp")
+                2 -> pick(REQ_BG)
+                else -> com.naseem.mazda6smart.util.Prefs3.setBackground(this, "none")
+            }
+        })
+        left.addNote(getString(R.string.set_photos_note), size = 12f)
+
+        // --- Infocar / notifications ---
+        left.addSection(getString(R.string.menu_notes))
+        left.addButton(getString(R.string.notes_grant), outline = true) {
+            try { startActivity(android.content.Intent(android.provider.Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS)) } catch (e: Exception) { }
+        }
 
         // --- Comfort opt-in ---
         left.addSection(getString(R.string.menu_comfort))
@@ -115,12 +149,31 @@ class SettingsActivity : BaseActivity() {
         orientation = RadioGroup.HORIZONTAL
         labels.forEachIndexed { i, l ->
             addView(RadioButton(context).apply {
-                id = 1000 + i; setText(l); textSize = 18f; setTextColor(getColor(R.color.mz_text))
+                id = 1000 + i; setText(l); maxLines = 1; textSize = 18f; setTextColor(getColor(R.color.mz_text))
                 buttonTintList = android.content.res.ColorStateList.valueOf(getColor(R.color.mz_red_bright))
             }, RadioGroup.LayoutParams(0, 56.dp(context), 1f))
         }
         check(1000 + selected)
         setOnCheckedChangeListener { _, id -> onSelect(id - 1000) }
+    }
+
+    private fun pick(req: Int) {
+        val i = android.content.Intent(android.content.Intent.ACTION_GET_CONTENT).setType("image/*").addCategory(android.content.Intent.CATEGORY_OPENABLE)
+        try { startActivityForResult(android.content.Intent.createChooser(i, getString(R.string.photo_mine)), req) }
+        catch (e: Exception) { toast(R.string.no_app) }
+    }
+
+    @Deprecated("Deprecated in Java")
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: android.content.Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+        val uri = data?.data ?: return
+        if (resultCode != RESULT_OK) return
+        val target = if (requestCode == REQ_HERO) com.naseem.mazda6smart.util.Photos.USER_HERO else com.naseem.mazda6smart.util.Photos.USER_BG
+        if (com.naseem.mazda6smart.util.Photos.importUserPhoto(this, uri, target)) {
+            if (requestCode == REQ_HERO) com.naseem.mazda6smart.util.Prefs3.setHeroPhoto(this, "user")
+            else com.naseem.mazda6smart.util.Prefs3.setBackground(this, "user")
+            toast(R.string.saved)
+        } else toast(R.string.photo_failed)
     }
 
     private fun hasBtPermission() = Build.VERSION.SDK_INT < Build.VERSION_CODES.S ||

@@ -31,8 +31,26 @@ data class VehicleState(
     val alerts: List<Alert> = emptyList(),
     val lastUpdate: Long = 0,
     val error: String? = null,
+    // --- head-unit GPS (real, independent of OBD) ---
+    val gpsFix: Boolean = false,
+    val gpsSpeed: Double? = null,
+    val gpsBearing: Float? = null,
+    val gpsAltitude: Double? = null,
+    val gpsAccuracy: Float? = null,
+    val gpsSatellites: Int? = null,
+    val gpsTrip: TripSummary? = null,
+    // --- 0-100 timer ---
+    val perfPhase: String = "WAITING_FOR_STOP",
+    val perfStart: Long = 0,
+    val perfLast0to100: Long? = null,
+    val perfLast0to60: Long? = null,
 ) {
     operator fun get(pid: Pid): Double? = live[pid]
+    /** Best available real speed: OBD first, then GPS. */
+    val speed: Double? get() = live[Pid.SPEED] ?: gpsSpeed
+    val speedSource: String? get() = if (live[Pid.SPEED] != null) "OBD" else if (gpsSpeed != null) "GPS" else null
+    /** Trip in progress: OBD-recorded if connected, otherwise GPS-recorded. */
+    val activeTrip: TripSummary? get() = currentTrip ?: gpsTrip
     val bestVoltage: Double? get() = live[Pid.MODULE_VOLTAGE] ?: adapterVoltage
 }
 

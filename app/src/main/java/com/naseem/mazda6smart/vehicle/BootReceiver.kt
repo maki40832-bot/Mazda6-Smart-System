@@ -11,7 +11,7 @@ class BootReceiver : BroadcastReceiver() {
         if (intent.action != Intent.ACTION_BOOT_COMPLETED) return
         val address = Prefs.adapterAddress(context) ?: return
         if (Prefs.autoConnect(context)) {
-            runCatching { VehicleService.connect(context, address) }
+            runCatching { VehicleService.start(context) }
         }
     }
 }
